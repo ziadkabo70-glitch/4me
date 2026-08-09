@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>زياد ❤️ نادية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== ROOT ===== */
+        :root {
+            --bg: #0a0509;
+            --bg2: #170a13;
+            --wine: #3d0f24;
+            --rose: #ff3468;
+            --rose-soft: #ff8aa8;
+            --purple: #5c2a6b;
+            --gold: #e3b6b0;
+            --text: #f7ecef;
+            --muted: #c79aa8;
+            --glass: rgba(255, 255, 255, .055);
+            --glass-border: rgba(255, 255, 255, .14);
+            --shadow: 0 20px 60px rgba(0, 0, 0, .55);
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html,
+        body {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(1200px 800px at 50% -10%, var(--wine) 0%, var(--bg) 55%, #05030a 100%);
+            color: var(--text);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            direction: rtl;
+            position: relative;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1,
+        h2,
+        h3,
+        .display {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            font-weight: 800;
+            unicode-bidi: plaintext;
+        }
+        p,
+        div,
+        span,
+        textarea,
+        input,
+        button {
+            unicode-bidi: plaintext;
+        }
+        ::selection {
+            background: var(--rose);
+            color: #fff;
+        }
+
+        /* ===== BACKGROUND LAYERS ===== */
+        #bgLayers {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: .35;
+            mix-blend-mode: screen;
+        }
+        .blob.b1 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+            top: -10%;
+            right: -10%;
+            animation: drift1 26s ease-in-out infinite;
+        }
+        .blob.b2 {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+            bottom: -15%;
+            left: -10%;
+            animation: drift2 30s ease-in-out infinite;
+        }
+        .blob.b3 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            top: 40%;
+            left: 35%;
+            animation: drift3 34s ease-in-out infinite;
+            opacity: .18;
+        }
+        @keyframes drift1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-40px, 40px) scale(1.12);
+            }
+        }
+        @keyframes drift2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, -30px) scale(1.08);
+            }
+        }
+        @keyframes drift3 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-30px, -40px) scale(.9);
+            }
+        }
+
+        .smoke {
+            position: absolute;
+            width: 120%;
+            height: 60%;
+            left: -10%;
+            bottom: -20%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(20, 8, 14, .85) 0%, rgba(20, 8, 14, .35) 40%, transparent 70%);
+            filter: blur(30px);
+            opacity: .55;
+            animation: smokeMove 22s ease-in-out infinite;
+        }
+        .smoke.s2 {
+            bottom: -30%;
+            animation-duration: 28s;
+            animation-delay: -6s;
+            opacity: .4;
+        }
+        @keyframes smokeMove {
+            0%,
+            100% {
+                transform: translateX(0) scaleX(1);
+            }
+            50% {
+                transform: translateX(6%) scaleX(1.08);
+            }
+        }
+        #bgLayers.deep .smoke {
+            opacity: .75;
+        }
+        #bgLayers.deep .blob {
+            opacity: .2;
+        }
+
+        /* ===== WIPE / FINAL ===== */
+        #wipe {
+            position: fixed;
+            inset: 0;
+            background: #05030a;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+            transition: opacity .5s ease;
+        }
+        #wipe.active {
+            opacity: 1;
+        }
+        .final-fade {
+            position: fixed;
+            inset: 0;
+            background: #050308;
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+        }
+        .final-fade.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== DUST CANVAS ===== */
+        canvas#dust {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== FLOATING HEARTS ===== */
+        .heart-fx {
+            position: fixed;
+            bottom: -40px;
+            font-size: 22px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: .9;
+            filter: drop-shadow(0 0 6px rgba(255, 52, 104, .6));
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: .9;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(var(--dx, 20px)) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 8px;
+            height: 14px;
+            z-index: 41;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+            border-radius: 2px;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+            100% {
+                transform: translateY(105vh) rotate(540deg);
+            }
+        }
+
+        /* ===== MUSIC BTN / PROGRESS ===== */
+        #music-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 50;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            cursor: pointer;
+            color: var(--text);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        #music-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(255, 52, 104, .35);
+        }
+        #progress-wrap {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 50;
+            font-size: 13px;
+            color: var(--muted);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+        #progress-wrap.show {
+            opacity: 1;
+        }
+
+        /* ===== APP / CARD ===== */
+        #app {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px 48px;
+        }
+        .card {
+            width: 100%;
+            max-width: 640px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 38px 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            animation: cardIn .7s cubic-bezier(.2, .8, .2, 1) both;
+        }
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card.leaving {
+            animation: cardOut .35s ease forwards;
+        }
+        @keyframes cardOut {
+            to {
+                opacity: 0;
+                transform: translateY(-14px) scale(.98);
+            }
+        }
+
+        .eyebrow {
+            color: var(--rose-soft);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+        }
+        .title {
+            font-size: clamp(26px, 5.5vw, 40px);
+            font-weight: 800;
+            margin: 0 auto 14px;
+            line-height: 1.6;
+            text-shadow: 0 0 30px rgba(255, 52, 104, .25);
+            max-width: 22ch;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+        .subtitle {
+            font-size: clamp(16px, 3vw, 19px);
+            font-weight: 500;
+            color: var(--muted);
+            margin: 0 auto 22px;
+            line-height: 1.9;
+            max-width: 38ch;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+        .warn {
+            font-size: 15px;
+            color: var(--gold);
+            background: rgba(255, 255, 255, .04);
+            border: 1px dashed var(--glass-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 26px;
+            line-height: 2;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .msg-text {
+            font-size: clamp(17px, 3.6vw, 20px);
+            font-weight: 500;
+            line-height: 2.2;
+            color: var(--text);
+            white-space: pre-line;
+            text-align: right;
+            min-height: 60px;
+            max-width: 52ch;
+            margin: 0 auto;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--rose), #c22150);
+            box-shadow: 0 8px 24px rgba(255, 52, 104, .35);
+            transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 52, 104, .5);
+        }
+        .btn:active {
+            transform: translateY(0) scale(.97);
+        }
+        .btn.secondary {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            box-shadow: none;
+            color: var(--text);
+        }
+        .btn.secondary:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+        }
+        .btn.ghost {
+            background: transparent;
+            color: var(--muted);
+            box-shadow: none;
+            padding: 10px 14px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .glow-heart {
+            font-size: 52px;
+            display: inline-block;
+            animation: pulse 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 52, 104, .7));
+            margin-bottom: 6px;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.14);
+            }
+        }
+
+        .shake {
+            animation: shakeAnim .5s ease;
+        }
+        @keyframes shakeAnim {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(7px);
+            }
+            60% {
+                transform: translateX(-5px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        textarea,
+        input[type=text] {
+            width: 100%;
+            direction: rtl;
+            text-align: right;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text);
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+            resize: vertical;
+        }
+        textarea:focus,
+        input[type=text]:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(255, 52, 104, .15);
+        }
+        textarea::placeholder,
+        input::placeholder {
+            color: #8a6470;
+        }
+
+        .q-number {
+            font-size: 13px;
+            color: var(--rose-soft);
+            margin-bottom: 4px;
+            letter-spacing: .5px;
+        }
+        .bar-track {
+            height: 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, .08);
+            overflow: hidden;
+            margin: 14px 0 24px;
+        }
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+            border-radius: 6px;
+            transition: width .4s ease;
+        }
+
+        /* ===== PERCENTAGE SLIDERS ===== */
+        .pct-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 14px 0 28px;
+            text-align: right;
+        }
+        .pct-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .pct-label {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .pct-slider {
+            direction: ltr;
+            position: relative;
+            width: 100%;
+            height: 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .09);
+            touch-action: none;
+            cursor: pointer;
+            padding: 14px 0;
+            margin: -14px 0;
+        }
+        .pct-slider::before {
+            content: '';
+            position: absolute;
+            inset: 14px 0;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .09);
+        }
+        .pct-fill {
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            right: auto;
+            left: 0;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #c22150, var(--rose), var(--rose-soft));
+            box-shadow: 0 0 16px rgba(255, 52, 104, .5);
+            pointer-events: none;
+        }
+        .pct-thumb {
+            position: absolute;
+            top: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff, var(--rose-soft) 60%, var(--rose) 100%);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 255, 255, .12);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .pct-value-row {
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        .pct-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text);
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .15s ease, background .15s ease;
+        }
+        .pct-btn:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, .1);
+        }
+        .pct-btn:active {
+            transform: scale(.94);
+        }
+        .pct-value {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--text);
+            min-width: 92px;
+            text-align: center;
+            border-radius: 12px;
+            padding: 2px 6px;
+            cursor: text;
+        }
+        .pct-value:focus {
+            outline: 2px solid var(--rose);
+            background: rgba(255, 255, 255, .06);
+        }
+        .pct-msg {
+            font-size: 14px;
+            color: var(--gold);
+            min-height: 20px;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .tw-cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--rose-soft);
+            margin-inline-start: 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+        }
+
+        /* ===== SEEN GALLERY ===== */
+        .visual-panel {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: blurZoomIn 1s ease both;
+        }
+        @keyframes blurZoomIn {
+            from {
+                opacity: 0;
+                filter: blur(14px);
+                transform: scale(1.08);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: scale(1);
+            }
+        }
+        .visual-emoji {
+            font-size: 72px;
+            filter: drop-shadow(0 0 24px rgba(255, 255, 255, .35));
+            animation: slowZoom 6s ease-in-out infinite;
+            z-index: 2;
+        }
+        @keyframes slowZoom {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        .visual-panel .vp-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            opacity: .7;
+            animation: sparkle 2.4s ease-in-out infinite;
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: .15;
+                transform: scale(.6);
+            }
+            50% {
+                opacity: .9;
+                transform: scale(1.1);
+            }
+        }
+        .seen-text {
+            font-size: 18px;
+            line-height: 2.1;
+            max-width: 46ch;
+            margin: 0 auto;
+            white-space: pre-line;
+            overflow-wrap: break-word;
+        }
+
+        /* ===== KISS IMAGES STAGE ===== */
+        .kiss-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .kiss-grid .kiss-card {
+            flex: 1;
+            min-width: 140px;
+            max-width: 240px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, .04);
+            transition: transform 0.2s ease;
+        }
+        .kiss-grid .kiss-card:hover {
+            transform: scale(1.02);
+        }
+        .kiss-grid .kiss-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            background: #1a0d14;
+        }
+        .kiss-grid .kiss-card .kiss-label {
+            padding: 12px;
+            background: rgba(255, 255, 255, .05);
+            text-align: center;
+            font-weight: 700;
+            color: var(--rose-soft);
+            font-size: 16px;
+        }
+        .kiss-grid .kiss-card .kiss-fallback {
+            display: none;
+            padding: 40px 10px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            background: #1a0d14;
+        }
+        .kiss-grid .kiss-card img.error+ .kiss-fallback {
+            display: block;
+        }
+        .kiss-grid .kiss-card img.error {
+            display: none;
+        }
+
+        /* ===== KISS BUTTONS ===== */
+        .kiss-btn-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+        }
+        .kiss-btn {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px 20px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--rose), #c22150);
+            box-shadow: 0 8px 22px rgba(255, 52, 104, .3);
+            transition: transform .15s ease;
+        }
+        .kiss-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        .kiss-btn:active {
+            transform: scale(.95);
+        }
+        .kiss-btn.bounce {
+            animation: kbBounce .5s ease;
+        }
+        @keyframes kbBounce {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.15);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .kiss-reply {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--rose-soft);
+            min-height: 30px;
+            margin-top: 16px;
+        }
+
+        /* ===== ADMIN ===== */
+        .admin-wrap {
+            max-width: 920px;
+            margin: 60px auto;
+            padding: 24px;
+            position: relative;
+            z-index: 5;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: right;
+        }
+        .admin-table th,
+        .admin-table td {
+            border: 1px solid var(--glass-border);
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+        .admin-table th {
+            background: rgba(255, 255, 255, .05);
+        }
+        .admin-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .admin-toolbar input {
+            max-width: 220px;
+        }
+        .ring-msg {
+            font-size: 13px;
+            color: var(--gold);
+            min-height: 18px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 520px) {
+            .card {
+                padding: 24px 16px;
+            }
+            .kiss-grid .kiss-card {
+                min-width: 120px;
+                max-width: 180px;
+            }
+        }
+        @media (max-width: 400px) {
+            .kiss-grid .kiss-card {
+                min-width: 100px;
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BACKGROUND LAYERS ===== -->
+    <div id="bgLayers">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="smoke"></div>
+        <div class="smoke s2"></div>
+    </div>
+    <canvas id="dust"></canvas>
+    <div id="wipe"></div>
+    <div class="final-fade" id="finalFade"></div>
+
+    <!-- ===== MUSIC / PROGRESS ===== -->
+    <button id="music-btn" aria-label="تشغيل/كتم الموسيقى">🔇</button>
+    <div id="progress-wrap"></div>
+
+    <!-- ===== APP ROOT ===== -->
+    <div id="app"></div>
+
+    <audio id="bgMusic" loop preload="none" src="/assets/music/romantic.mp3"></audio>
+
+    <script>
+        /* =====================================================================
+           زياد ❤️ نادية — الحكاية الكاملة
+           ===================================================================== */
+
+        /* ---------- STORAGE ---------- */
+        const SESSION_KEY = 'zn_session_id';
+
+        function uid() { return 'r_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+        let sessionId = localStorage.getItem(SESSION_KEY);
+        if (!sessionId) { sessionId = uid();
+            localStorage.setItem(SESSION_KEY, sessionId); }
+
+        const localAnswersKey = 'zn_answers_' + sessionId;
+
+        function loadLocalAnswers() { try { return JSON.parse(localStorage.getItem(localAnswersKey) || '{}'); } catch (e) { return {}; } }
+        let answers = loadLocalAnswers();
+
+        function persistLocal() { localStorage.setItem(localAnswersKey, JSON.stringify(answers)); }
+
+        async function saveAnswer(stage, questionId, questionText, answer) {
+            const record = { stage, questionId, questionText, answer, timestamp: new Date().toISOString() };
+            answers[questionId] = record;
+            persistLocal();
+            try {
+                if (window.storage) {
+                    await window.storage.set('answer:' + sessionId + ':' + questionId, JSON.stringify(record), true);
+                    await window.storage.set('session:' + sessionId, JSON.stringify({ sessionId, lastUpdated: record
+                        .timestamp }), true);
+                }
+            } catch (e) { /* storage may be unavailable */ }
+        }
+
+        /* ---------- SYNTH SOUNDS ---------- */
+        let actx;
+
+        function tone(freq, dur, type = 'sine', gain = .06, delay = 0) {
+            try {
+                actx = actx || new(window.AudioContext || window.webkitAudioContext)();
+                const t0 = actx.currentTime + delay;
+                const osc = actx.createOscillator();
+                const g = actx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, t0);
+                g.gain.setValueAtTime(0, t0);
+                g.gain.linearRampToValueAtTime(gain, t0 + .02);
+                g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+                osc.connect(g);
+                g.connect(actx.destination);
+                osc.start(t0);
+                osc.stop(t0 + dur + .02);
+            } catch (e) {}
+        }
+        const sfx = {
+            click: () => tone(520, .09, 'triangle', .05),
+            heart: () => { tone(660, .15, 'sine', .07);
+                tone(880, .18, 'sine', .05, .08); },
+            funny: () => { tone(300, .08, 'square', .04);
+                tone(500, .1, 'square', .04, .09); },
+            whoosh: () => tone(120, .35, 'sawtooth', .03),
+            kiss: (i = 0) => { const freqs = [540, 610, 690, 760, 830];
+                tone(freqs[i % freqs.length], .12, 'sine', .06);
+                tone(freqs[i % freqs.length] * 1.5, .14, 'sine', .04, .06); },
+        };
+
+        /* ---------- MUSIC ---------- */
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.14;
+        let musicOn = false;
+        document.getElementById('music-btn').addEventListener('click', () => {
+            musicOn = !musicOn;
+            document.getElementById('music-btn').textContent = musicOn ? '🔊' : '🔇';
+            if (musicOn) { bgMusic.play().catch(() => {}); } else { bgMusic.pause(); }
+        });
+
+        function musicMood(level) {
+            const v = level === 'deep' ? 0.19 : level === 'soft' ? 0.09 : 0.14;
+            bgMusic.volume = v;
+        }
+
+        /* ---------- FLOATING HEARTS / CONFETTI ---------- */
+        function spawnHeart() {
+            const el = document.createElement('div');
+            el.className = 'heart-fx';
+            el.textContent = ['❤️', '💗', '💕', '🩷'][Math.floor(Math.random() * 4)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+            el.style.animationDuration = (5 + Math.random() * 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 10000);
+        }
+        let ambientHeartsTimer = setInterval(() => { if (Math.random() < .5) spawnHeart(); }, 2200);
+
+        function spawnKiss() {
+            const el = document.createElement('div');
+            el.className = 'kiss-fx';
+            el.textContent = ['😗', '💋', '❤️'][Math.floor(Math.random() * 3)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+            el.style.animationDuration = (5 + Math.random() * 3) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 9000);
+        }
+
+        function kissBurst(n = 14) { for (let i = 0; i < n; i++) { setTimeout(spawnKiss, i * 70); } }
+
+        function heartRain(n = 26) { sfx.heart(); for (let i = 0; i < n; i++) { setTimeout(spawnHeart, i * 60); } }
+
+        function confettiBurst(n = 40) {
+            const colors = ['#ff3468', '#ff8aa8', '#e3b6b0', '#ffd166', '#c22150'];
+            for (let i = 0; i < n; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        function screenShake() {
+            const card = document.querySelector('.card');
+            if (!card) return;
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 520);
+        }
+
+        /* ---------- DUST PARTICLES ---------- */
+        const canvas = document.getElementById('dust');
+        const ctx = canvas.getContext('2d');
+        let W, H,
+            particles = [];
+
+        function resize() { W = canvas.width = innerWidth;
+            H = canvas.height = innerHeight; }
+        resize();
+        addEventListener('resize', resize);
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PCOUNT = reduceMotion ? 0 : (innerWidth < 600 ? 26 : 44);
+        for (let i = 0; i < PCOUNT; i++) {
+            particles.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, vy: -(Math.random() *
+                    .25 + .06), vx: (Math.random() - .5) * .12, o: Math.random() * .5 + .15 });
+        }
+
+        function tick() {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(255,180,200,.9)';
+            particles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                if (p.y < -10) { p.y = H + 10;
+                    p.x = Math.random() * W; }
+                ctx.globalAlpha = p.o;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(tick);
+        }
+        if (!reduceMotion) tick();
+
+        /* ---------- WIPE ---------- */
+        const wipe = document.getElementById('wipe');
+
+        function transitionTo(renderFn, { sound = true, mood } = {}) {
+            if (sound) sfx.whoosh();
+            wipe.classList.add('active');
+            document.getElementById('bgLayers').classList.toggle('deep', mood === 'deep');
+            if (mood) musicMood(mood);
+            setTimeout(() => {
+                renderFn();
+                requestAnimationFrame(() => wipe.classList.remove('active'));
+            }, 420);
+        }
+
+        /* ---------- PROGRESS ---------- */
+        const progressEl = document.getElementById('progress-wrap');
+
+        function setProgress(text) {
+            if (!text) { progressEl.classList.remove('show'); return; }
+            progressEl.textContent = text;
+            progressEl.classList.add('show');
+        }
+
+        /* ---------- TYPEWRITER ---------- */
+        function typeWriter(el, text, speed = 26, onDone) {
+            el.textContent = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'tw-cursor';
+            cursor.textContent = '\u00A0';
+            let i = 0;
+
+            function step() {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    el.appendChild(cursor);
+                    i++;
+                    setTimeout(step, speed);
+                } else {
+                    cursor.remove();
+                    if (onDone) onDone();
+                }
+            }
+            step();
+        }
+
+        /* ---------- APP HELPER ---------- */
+        const app = document.getElementById('app');
+
+        function setCard(innerHTML) {
+            app.innerHTML = `<div class="card">${innerHTML}</div>`;
+            return app.querySelector('.card');
+        }
+
+        function bindClick(sel, fn) {
+            document.querySelectorAll(sel).forEach(el => el.addEventListener('click', (e) => { sfx.click();
+                fn(e); }));
+        }
+
+        /* ================================================================
+           CONTENT DATA
+           ================================================================ */
+        const CONFESSIONS = [
+            "في حاجات كتير بقولها في دماغي\nومش بعرف أقولها ليكي.",
+            "وجودك بيفرق معايا أكتر بكتير\nمن اللي ممكن أبينه.",
+            "يمكن ساعات هزارى يخليكي تحسي إني مش مهتم...\nبس متصدقيش كل اللي بعمله 😂",
+            "من أكتر الحاجات اللي كنت عايزها منك دايمًا:\nإنك تكوني صريحة معايا.",
+            "يمكن مش دايمًا بعرف أتعامل صح مع مشاعري...\nبس ده مش معناه إنها مش موجودة.",
+            "أنتِ بقيتي شخص ليه مكان مختلف عندي...\nوده حصل من غير ما أخططله أصلًا."
+        ];
+
+        const PERCENTAGES = [
+            { id: 'love', label: 'نسبة حبك لزياد؟ ❤️' },
+            { id: 'jealousy', label: 'نسبة غيرتك على زياد؟ 👀' },
+            { id: 'miss', label: 'نسبة وحشة زياد ليكي؟ 🥹' },
+            { id: 'think', label: 'نسبة تفكيرك في زياد؟ 😂' },
+        ];
+
+        const ZQ = [
+            "إيه أول حاجة لفتت نظرك في زياد؟",
+            "إيه أكتر حاجة بتحبيها في شخصية زياد؟",
+            "إيه أكتر حاجة بتضايقك في زياد؟ 😂",
+            "إيه أكتر عادة في زياد نفسك يغيرها؟",
+            "مين بيحب التاني أكتر: زياد ولا نادية؟ 😂",
+            "ليه اخترتي الشخص ده؟ 👀",
+            "إيه أكتر موقف بينك وبين زياد لسه فاكراه؟",
+            "لو هتوصفي زياد في 3 كلمات، هيبقوا إيه؟",
+            "إيه أكتر حاجة في زياد بتخليكي تحسي بالأمان؟",
+            "إيه أكتر حاجة نفسك زياد يفهمها عنك؟"
+        ];
+
+        const DQ = [
+            "لسه بتحبي زياد بنفس إحساس زمان ولا إحساسك اتغير؟",
+            "لما بتتكلموا شات، بتحسي بإيه؟",
+            "لما بتتكلموا فون، بتحسي بإيه؟",
+            "لما زياد بيبعد عنك، بيوحشك فعلًا؟",
+            "لما رجعتوا لبعض، رجعتي عشان لسه بتحبيه فعلًا؟",
+            "هل في حاجة مخلياكي مترددة في علاقتك بزياد؟",
+            "إيه الحاجة اللي نفسك زياد يفهمها عنك ومش عارفها؟",
+            "لو مفيش أي ضغط من أي حد حواليكي، هل كنتِ هتختاري تكملي مع زياد؟",
+            "إيه أكتر حاجة نفسك تتغير بينكم؟",
+            "لو زياد اختفى من حياتك فجأة، إيه أول إحساس هيجيلك؟"
+        ];
+
+        const ZIYAD_MESSAGE =
+            `نادية...
+
+يمكن مبعرفش اقولك علي جوايا عشان مبنكلمش كتير😂
+وبهزر كتير معاكي عشان بجد 10 ولا 15 دقيقه بنتكلم فيهم بيبقو احلي وقت في يومي
+بس الحقيقة إن وجودك في حياتي فرق معايا أكتر مما تتخيلي
+
+ومهما حصل بينا،
+ومهما بعدنا أو رجعنا،
+فضل جوايا دايمًا إحساس إنك مش شخص عادي بالنسبة لي.
+
+ممكن تقولي هو متمسك بيا ليه هقولك معرفش واشمعنا انتي الوحيده برد عليها بسرعه هقولك معرفش بس العرفو انك اهم شخص دخل حياتي
+
+وانا بعمل ويب ده معرفش احنا بنتكلم ولاء بس بنتكلم مش بنتكلم انا زعلان منك انتي زعلانه مني يوم سب 8/8 هيجيلك رابط لوحدو
+
+و علي فكره انا ببقا عارف انك ساعات بتعلقيني ب مزاجك بس ومتبقيش مشغوله بس ماشي 😂
+
+
+يلا يا نادية...
+نشوف بقى هتطلعي بتحبيني قد إيه 😂❤️`;
+
+        const FINAL_MESSAGE =
+            `مش عارف أنا ليه حبيتك بالشكل ده...
+
+وليه إنتِ بالذات بقيتي عندي رقم 1 من بين كل الناس.
+
+يمكن لحد دلوقتي مش عارف أشرح إيه اللي خلاني أتعلق بيكي بالشكل ده،
+بس عارف إنك بقيتي شخص مختلف عندي عن أي حد تاني.
+
+ويمكن أكتر حاجة غريبة في الموضوع...
+إني حاسس إنك مش شايفاني رقم 1 عندك،
+ومع ذلك إنتِ فضلتي عندي رقم 1.
+
+مش عارف ده حب ولا تعلق ولا إيه بالظبط 😂❤️
+
+بس اللي أعرفه إنك بقيتي مهمة عندي بشكل مش سهل أشرحه.
+
+ودي يمكن أول مرة أقولك الكلام ده بالطريقة دي.
+
+— زياد ❤️`;
+
+        /* editable via admin */
+        let SEEN_ITEMS = [
+            { id: 'moon', emoji: '🌙', gradient: 'linear-gradient(160deg,#0e1a3d,#1c2a52 60%,#3a2a5c)',
+                text: "شايفك زي القمر...\nمش عشان القمر كامل،\nلكن عشان وسط كل حاجة حوالينا، عيني بتروحلك." },
+            { id: 'stars', emoji: '⭐', gradient: 'linear-gradient(160deg,#100a24,#241541 55%,#3d1f4d)',
+                text: "شايفك حاجة مختلفة...\nحاجة مش شبه أي حد تاني دخل حياتي." },
+            { id: 'rose', emoji: '🌹', gradient: 'linear-gradient(160deg,#2a0a16,#4a0f24 55%,#6b1533)',
+                text: "وفيكي تفاصيل صغيرة يمكن إنتِ مش واخدة بالك منها...\nبس أنا باخد بالي منها." },
+            { id: 'sea', emoji: '🌊', gradient: 'linear-gradient(160deg,#062431,#0d3a4a 55%,#145a63)',
+                text: "شايفك هدوء وسط دوشة كتير." },
+            { id: 'sunset', emoji: '🌅', gradient: 'linear-gradient(160deg,#3a1210,#6b2418 45%,#c2571f 85%,#e39a3d)',
+                text: "شايف وجودك حاجة بتخلّي اليوم العادي يبقى له معنى." },
+        ];
+
+        const KISS_MAIN_BUTTONS = [
+            { id: 'sure', emoji: '💋', label: 'آه طبعًا', reply: 'كنت عارف 😂💋' },
+            { id: 'akeed', emoji: '❤️', label: 'أكيد', reply: 'كده الكلام ❤️😂' },
+            { id: 'yes', emoji: '🙈', label: 'Yes', reply: '😗❤️' },
+            { id: 'shy', emoji: '😳', label: 'لا هتكسف', reply: null },
+        ];
+        const KISS_SECOND_BUTTONS = [
+            { id: 'sure2', emoji: '💋', label: 'آه طبعًا', reply: 'كنت عارف 😂💋' },
+            { id: 'akeed2', emoji: '❤️', label: 'أكيد يا زيزو', reply: 'كده الكلام ❤️' },
+            { id: 'wait', emoji: '😂', label: 'أنت مستني إيه؟', reply: 'أهو ده الكلام 😂' },
+            { id: 'noLook', emoji: '🙈', label: 'خلاص بس متبصش', reply: 'بصيت خلاص 😂🙈' },
+            { id: 'yours', emoji: '😗', label: 'دي ليك', reply: '😗❤️' },
+        ];
+
+        /* ================================================================
+           SCREEN FLOW
+           ================================================================ */
+        const SCREENS = [
+            { type: 'ziyadMessage' },
+            { type: 'seenIntro' },
+            ...SEEN_ITEMS.map((item, i) => ({ type: 'seenPhoto', index: i, total: SEEN_ITEMS.length })),
+            { type: 'seenOutro' },
+            { type: 'kissImages' }, // استبدال الفيديو بالصورتين
+            { type: 'kissConfirm' },
+            ...CONFESSIONS.map((text, i) => ({ type: 'confession', text, index: i, total: CONFESSIONS.length })),
+            { type: 'confessionEnd' },
+            { type: 'percentages' },
+            { type: 'ziyadQIntro' },
+            ...ZQ.map((text, i) => ({ type: 'textQ', stage: 'ziyadQ', id: 'zq' + (i + 1), text, index: i, total: ZQ
+                    .length })),
+            { type: 'deepIntro' },
+            ...DQ.map((text, i) => ({ type: 'textQ', stage: 'deepQ', id: 'dq' + (i + 1), text, index: i, total: DQ
+                    .length, deep: true })),
+            { type: 'finalQuestion' },
+            { type: 'ending' },
+            { type: 'finale' },
+        ];
+        let screenIndex = 0;
+
+        function stageLabel(screen) {
+            const map = {
+                ziyadMessage: [2, 'رسالة زياد'],
+                seenIntro: [3, 'زياد شايفك إزاي'],
+                seenPhoto: [3, 'زياد شايفك إزاي'],
+                seenOutro: [3, 'زياد شايفك إزاي'],
+                kissImages: [4, 'اختاري اللحظة 😂'],
+                kissConfirm: [5, 'موافقة البوسة'],
+                confession: [6, 'اعترافات'],
+                confessionEnd: [6, 'اعترافات'],
+                percentages: [7, 'الأرقام'],
+                ziyadQIntro: [8, 'أسئلة عن زياد'],
+                deepIntro: [9, 'أسئلة عميقة'],
+                finalQuestion: [10, 'السؤال الأخير'],
+                ending: [11, 'رسالة أخيرة'],
+                finale: [12, 'النهاية'],
+            };
+            let key = screen.type;
+            if (screen.type === 'textQ') key = screen.stage === 'ziyadQ' ? 'ziyadQIntro' : 'deepIntro';
+            const [n, label] = map[key] || [1, ''];
+            return `المرحلة ${n} · ${label}`;
+        }
+
+        function goTo(index) {
+            screenIndex = Math.max(0, Math.min(SCREENS.length - 1, index));
+            const screen = SCREENS[screenIndex];
+            setProgress(stageLabel(screen));
+            const soft = screen.type === 'confession' || screen.type === 'seenPhoto' || screen.type === 'seenIntro' ||
+                screen.type === 'seenOutro' || screen.type === 'kissImages';
+            const mood = screen.deep ? 'deep' : (soft ? 'soft' : 'normal');
+            transitionTo(() => renderScreen(screen), { mood });
+        }
+
+        function next() { goTo(screenIndex + 1); }
+
+        function prev() { goTo(screenIndex - 1); }
+
+        function renderScreen(screen) {
+            switch (screen.type) {
+                case 'ziyadMessage':
+                    return renderZiyadMessage();
+                case 'seenIntro':
+                    return renderSeenIntro();
+                case 'seenPhoto':
+                    return renderSeenPhoto(screen);
+                case 'seenOutro':
+                    return renderSeenOutro();
+                case 'kissImages':
+                    return renderKissImages();
+                case 'kissConfirm':
+                    return renderKissConfirm();
+                case 'confession':
+                    return renderConfession(screen);
+                case 'confessionEnd':
+                    return renderConfessionEnd();
+                case 'percentages':
+                    return renderPercentages();
+                case 'ziyadQIntro':
+                    return renderZQIntro();
+                case 'deepIntro':
+                    return renderDeepIntro();
+                case 'textQ':
+                    return renderTextQ(screen);
+                case 'finalQuestion':
+                    return renderFinalQuestion();
+                case 'ending':
+                    return renderEnding();
+                case 'finale':
+                    return renderFinale();
+                default:
+                    return setCard(`<p class="msg-text">مرحلة قادمة... ❤️</p><div class="btn-row"><button class="btn" id="btnNext">التالي</button></div>`);
+            }
+        }
+
+        /* ================================================================
+           PAGE — INTRO
+           ================================================================ */
+        function renderIntro() {
+            setProgress('');
+            const card = setCard(`
+            <div class="glow-heart">❤️</div>
+            <h1 class="title">زياد ❤️ نادية</h1>
+            <p class="subtitle">مستعدة ندخل جوه الحكاية؟ 👀</p>
+            <div class="warn">تحذير:<br>الموقع ده فيه حب كتير وهزار أكتر 😂❤️</div>
+            <div class="btn-row">
+              <button class="btn" id="btnLove">❤️ بنحب بعض</button>
+              <button class="btn secondary" id="btnNotLove">💔 مش بنحب بعض</button>
+            </div>
+          `);
+            bindClick('#btnLove', () => introLoveChoice(true));
+            bindClick('#btnNotLove', () => introLoveChoice(false));
+        }
+
+        function introLoveChoice(loved) {
+            if (loved) {
+                heartRain(24);
+                transitionTo(() => {
+                    const card = setCard(`
+                <div class="glow-heart">💗</div>
+                <p class="msg-text" style="text-align:center">كنت حاسس 😂❤️</p>
+                <p class="subtitle" style="margin-top:8px">يلا ندخل بقى...</p>
+                <div class="btn-row"><button class="btn" id="btnStart">ابدئي ❤️</button></div>
+              `);
+                    bindClick('#btnStart', () => goTo(0));
+                }, { sound: false });
+            } else {
+                transitionTo(() => {
+                    screenShake();
+                    const card = setCard(`
+                <p class="msg-text" style="text-align:center">أيوه أيوه 😂<br>هنمثل على بعض يعني؟</p>
+                <p class="subtitle" style="margin-top:8px">كملي يا نادية 👀</p>
+                <div class="btn-row"><button class="btn" id="btnNext">نكمل</button></div>
+              `);
+                    bindClick('#btnNext', () => goTo(0));
+                }, { sound: false });
+                setTimeout(screenShake, 60);
+            }
+        }
+
+        /* ================================================================
+           PAGE — ZIYAD MESSAGE
+           ================================================================ */
+        function renderZiyadMessage() {
+            const card = setCard(`
+            <div class="eyebrow">من زياد</div>
+            <h2 class="title" style="font-size:26px">رسالة صغيرة من زياد ❤️</h2>
+            <div class="msg-text" id="twMsg"></div>
+            <div class="btn-row" id="msgBtnRow" style="opacity:0; transition:opacity .5s ease;"><button class="btn" id="btnNext">نكمل ❤️</button></div>
+          `);
+            const el = document.getElementById('twMsg');
+            typeWriter(el, ZIYAD_MESSAGE, 22, () => {
+                document.getElementById('msgBtnRow').style.opacity = 1;
+            });
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — CONFESSIONS
+           ================================================================ */
+        function renderConfession(screen) {
+            setCard(`
+            ${screen.index===0 ? `<h2 class="title" style="font-size:24px">اعترافات زياد اللي مقلهالكِيش قبل كده 👀</h2><p class="subtitle">آه أيوه...<br>في حاجات كنت مخبيها 😂</p>` : ''}
+            <div class="q-number">اعتراف ${screen.index+1} من ${screen.total}</div>
+            <p class="msg-text" style="text-align:center">${screen.text}</p>
+            <div class="btn-row"><button class="btn" id="btnNext">${screen.index===screen.total-1 ? 'كفاية فضايح 😂' : 'التالي →'}</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderConfessionEnd() {
+            setCard(`
+            <div class="glow-heart">😂❤️</div>
+            <p class="msg-text" style="text-align:center">خلاص...<br>كفاية فضايح زياد لحد هنا 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نشوف بقى إنتِ حاسة بإيه 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — PERCENTAGES
+           ================================================================ */
+        const sliderValues = {};
+
+        function pctItemHTML(p, value) {
+            return `
+            <div class="pct-item">
+              <div class="pct-label">${p.label}</div>
+              <div class="pct-slider" id="track-${p.id}">
+                <div class="pct-fill" id="fill-${p.id}" style="width:${value}%"></div>
+                <div class="pct-thumb" id="thumb-${p.id}" style="left:${value}%"></div>
+              </div>
+              <div class="pct-value-row">
+                <button class="pct-btn" id="minus-${p.id}" type="button" aria-label="تقليل">−</button>
+                <div class="pct-value" id="val-${p.id}" tabindex="0">${value}%</div>
+                <button class="pct-btn" id="plus-${p.id}" type="button" aria-label="زيادة">+</button>
+              </div>
+              <div class="pct-msg" id="msg-${p.id}"></div>
+            </div>
+          `;
+        }
+
+        function renderPercentages() {
+            PERCENTAGES.forEach(p => { if (sliderValues[p.id] === undefined) sliderValues[p.id] = 50; });
+            setCard(`
+            <h2 class="title" style="font-size:24px">طيب يا نادية...<br>ندخل على الأرقام بقى 😂</h2>
+            <p class="subtitle">ممنوع الغش.<br>والـ100% مش هتعض 😂</p>
+            <div class="pct-list">
+              ${PERCENTAGES.map(p=> pctItemHTML(p, sliderValues[p.id])).join('')}
+            </div>
+            <div class="btn-row"><button class="btn" id="btnNext">خلاص كفاية فضايح 😂</button></div>
+          `);
+            PERCENTAGES.forEach(p => setupSlider(p));
+            bindClick('#btnNext', async () => {
+                for (const p of PERCENTAGES) {
+                    await saveAnswer('percentages', p.id, p.label, sliderValues[p.id]);
+                }
+                next();
+            });
+        }
+
+        function setupSlider(p) {
+            const track = document.getElementById('track-' + p.id);
+            const fill = document.getElementById('fill-' + p.id);
+            const thumb = document.getElementById('thumb-' + p.id);
+            const valEl = document.getElementById('val-' + p.id);
+            const msgEl = document.getElementById('msg-' + p.id);
+            const minus = document.getElementById('minus-' + p.id);
+            const plus = document.getElementById('plus-' + p.id);
+
+            function update(v, { fromDrag = false } = {}) {
+                v = Math.max(0, Math.min(100, Math.round(v)));
+                const changed = sliderValues[p.id] !== v;
+                sliderValues[p.id] = v;
+                fill.style.width = v + '%';
+                thumb.style.left = v + '%';
+                if (document.activeElement !== valEl) valEl.textContent = v + '%';
+                if (v === 100 && changed) { msgEl.textContent = '100%؟! 😂❤️ اهدى علينا شوية.';
+                    confettiBurst(22);
+                    sfx.heart(); } else if (v === 0 && changed) { msgEl.textContent = 'طب إحنا جايين نعمل إيه هنا؟ 😂'; } else if (
+                    changed) { msgEl.textContent = ''; }
+            }
+
+            function valueFromEvent(clientX) {
+                const rect = track.getBoundingClientRect();
+                const ratio = (clientX - rect.left) / rect.width;
+                return ratio * 100;
+            }
+
+            let dragging = false;
+            track.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                track.setPointerCapture(e.pointerId);
+                update(valueFromEvent(e.clientX), { fromDrag: true });
+            });
+            track.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                update(valueFromEvent(e.clientX), { fromDrag: true });
+            });
+            track.addEventListener('pointerup', () => dragging = false);
+            track.addEventListener('pointercancel', () => dragging = false);
+
+            minus.addEventListener('click', () => { sfx.click();
+                update(sliderValues[p.id] - 1); });
+            plus.addEventListener('click', () => { sfx.click();
+                update(sliderValues[p.id] + 1); });
+
+            valEl.addEventListener('click', () => {
+                valEl.setAttribute('contenteditable', 'true');
+                valEl.textContent = sliderValues[p.id];
+                const range = document.createRange();
+                range.selectNodeContents(valEl);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            });
+
+            function commitEdit() {
+                valEl.removeAttribute('contenteditable');
+                const n = parseInt(valEl.textContent.replace(/[^0-9]/g, ''), 10);
+                update(isNaN(n) ? sliderValues[p.id] : n);
+            }
+            valEl.addEventListener('blur', commitEdit);
+            valEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                    valEl.blur(); } });
+        }
+
+        /* ================================================================
+           PAGE — QUESTIONS
+           ================================================================ */
+        function renderZQIntro() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">نشوف بقى...<br>نادية عارفة زياد قد إيه 😂</h2>
+            <p class="subtitle">هيبقى في ${ZQ.length} سؤال بسيطة، جاوبي براحتك.</p>
+            <div class="btn-row"><button class="btn" id="btnNext">يلا نبدأ ❤️</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderDeepIntro() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">هنا بقى...<br>بلاش هزار 😂❤️</h2>
+            <p class="subtitle">جاوبي من قلبك.</p>
+            <div class="btn-row"><button class="btn" id="btnNext">أنا جاهزة ❤️</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderTextQ(screen) {
+            const existing = answers[screen.id]?.answer || '';
+            const pct = Math.round(((screen.index + 1) / screen.total) * 100);
+            setCard(`
+            <div class="q-number">سؤال ${screen.index+1} من ${screen.total}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <h3 class="title" style="font-size:22px; margin-bottom:18px;">${screen.text}</h3>
+            <textarea id="qInput" rows="4" placeholder="اكتبي إجابتك هنا...">${existing}</textarea>
+            <div class="footer-nav">
+              <button class="btn ghost" id="btnPrev">→ السابق</button>
+              <button class="btn ghost" id="btnSkip">تخطي</button>
+              <button class="btn" id="btnNext">التالي ←</button>
+            </div>
+          `);
+            const input = document.getElementById('qInput');
+            input.addEventListener('input', () => {
+                answers[screen.id] = { stage: screen.stage, questionId: screen.id, questionText: screen.text,
+                    answer: input.value, timestamp: new Date().toISOString() };
+                persistLocal();
+            });
+            bindClick('#btnPrev', prev);
+            bindClick('#btnSkip', async () => { await saveAnswer(screen.stage, screen.id, screen.text, '');
+                next(); });
+            bindClick('#btnNext', async () => { await saveAnswer(screen.stage, screen.id, screen.text, input.value
+                    .trim());
+                next(); });
+        }
+
+        /* ================================================================
+           PAGE — FINAL QUESTION
+           ================================================================ */
+        function renderFinalQuestion() {
+            const existing = answers['final']?.answer || '';
+            setCard(`
+            <h2 class="title">وأخيرًا... ❤️</h2>
+            <p class="subtitle" style="margin-bottom:22px;">إيه كان إحساسك أول ما سمعتي اسم زياد لأول مرة؟</p>
+            <textarea id="finalInput" rows="5" placeholder="اكتبي أول إحساس جه في بالك... حتى لو كان غريب 😂">${existing}</textarea>
+            <div class="btn-row"><button class="btn" id="btnDone">خلصت ❤️</button></div>
+          `);
+            bindClick('#btnDone', async (e) => {
+                const btn = e.target.closest('button');
+                btn.disabled = true;
+                btn.textContent = 'لحظة...';
+                const val = document.getElementById('finalInput').value.trim();
+                await saveAnswer('final', 'final', 'إيه كان إحساسك أول ما سمعتي اسم زياد لأول مرة؟', val);
+                next();
+            });
+        }
+
+        /* ================================================================
+           PAGE — ENDING
+           ================================================================ */
+        function renderEnding() {
+            const finalFade = document.getElementById('finalFade');
+            finalFade.classList.add('show');
+            musicMood('soft');
+            setTimeout(() => {
+                setCard(`
+              <div class="glow-heart">❤️</div>
+              <div class="eyebrow">من زياد</div>
+              <h2 class="title" style="font-size:24px">رسالة أخيرة من زياد ❤️</h2>
+              <div class="msg-text" id="twFinal"></div>
+              <div id="endBtns" style="opacity:0; transition:opacity .6s ease; margin-top:18px;">
+                <div class="btn-row"><button class="btn" id="btnNext">طيب... فيه حاجة كمان 👀</button></div>
+              </div>
+            `);
+                const el = document.getElementById('twFinal');
+                typeWriter(el, FINAL_MESSAGE, 26, () => {
+                    document.getElementById('endBtns').style.opacity = 1;
+                    finalFade.classList.remove('show');
+                    setProgress('');
+                });
+                bindClick('#btnNext', next);
+            }, 1400);
+        }
+
+        /* ================================================================
+           PAGE — SEEN (زياد شايفك إزاي)
+           ================================================================ */
+        function renderSeenIntro() {
+            setCard(`
+            <div class="glow-heart">👀❤️</div>
+            <h2 class="title" style="font-size:24px">طيب... زياد شايف نادية إزاي؟ 👀❤️</h2>
+            <p class="subtitle">تعالي أقولك أنا شايفك إزاي...</p>
+            <div class="btn-row"><button class="btn" id="btnNext">يلا 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderSeenPhoto(screen) {
+            const item = SEEN_ITEMS[screen.index];
+            const sparkles = Array.from({ length: 7 }).map(() => {
+                const size = 2 + Math.random() * 3;
+                return `<div class="vp-sparkle" style="width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;"></div>`;
+            }).join('');
+            setCard(`
+            <div class="visual-panel" style="background:${item.gradient}">
+              ${sparkles}
+              <div class="visual-emoji">${item.emoji}</div>
+            </div>
+            <p class="seen-text">${item.text}</p>
+            <div class="btn-row"><button class="btn" id="btnNext">${screen.index===screen.total-1 ? 'وبعدين؟ 👀' : 'التالي →'}</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderSeenOutro() {
+            setCard(`
+            <div class="glow-heart">❤️</div>
+            <p class="msg-text" style="text-align:center">دي نادية زي ما زياد شايفها ❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نكمل؟ 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — KISS IMAGES (الصورتين مع النصوص)
+           ================================================================ */
+        function renderKissImages() {
+            // زيادة القلوب المتطايرة لإضفاء الأجواء
+            heartRain(30);
+            setCard(`
+            <div class="glow-heart">💋</div>
+            <h2 class="title" style="font-size:24px;">اختاري اللحظة المناسبة 😂❤️</h2>
+            <div class="kiss-grid">
+              <!-- الصورة الأولى -->
+              <div class="kiss-card">
+                <img src="/assets/images/kiss1.jpg" alt="تيجي نعمل زي دي" 
+                     onerror="this.classList.add('error'); this.nextElementSibling.style.display='block';" />
+                <div class="kiss-fallback">ضع الصورة في<br><strong>/assets/images/kiss1.jpg</strong></div>
+                <div class="kiss-label">تيجي نعمل زي دي 😂</div>
+              </div>
+              <!-- الصورة الثانية -->
+              <div class="kiss-card">
+                <img src="/assets/images/kiss2.jpg" alt="او دي اختاري" 
+                     onerror="this.classList.add('error'); this.nextElementSibling.style.display='block';" />
+                <div class="kiss-fallback">ضع الصورة في<br><strong>/assets/images/kiss2.jpg</strong></div>
+                <div class="kiss-label">او دي اختاري 😳</div>
+              </div>
+            </div>
+            <p class="subtitle" style="font-size:15px;">اختاري اللي تحبيها 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نكمل →</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — KISS CONFIRM
+           ================================================================ */
+        function renderKissConfirm() {
+            renderKissMainButtons();
+        }
+
+        function renderKissMainButtons() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <div class="kiss-btn-grid" id="kissBtns">
+              ${KISS_MAIN_BUTTONS.map(b=>`<button class="kiss-btn" data-id="${b.id}">${b.emoji} ${b.label}</button>`).join('')}
+            </div>
+            <div class="kiss-reply" id="kissReply"></div>
+          `);
+            const grid = document.getElementById('kissBtns');
+            KISS_MAIN_BUTTONS.forEach((b, i) => {
+                const el = grid.querySelector(`[data-id="${b.id}"]`);
+                el.addEventListener('click', () => {
+                    sfx.kiss(i);
+                    el.classList.add('bounce');
+                    kissBurst(10);
+                    if (b.id === 'shy') {
+                        renderKissShy();
+                    } else {
+                        document.getElementById('kissReply').textContent = b.reply;
+                        confettiBurst(18);
+                        setTimeout(next, 1200);
+                    }
+                });
+            });
+        }
+
+        function renderKissShy() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <p class="msg-text" style="text-align:center">تتكسفي من إيه يا بت؟<br>ده أنا زيزو 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnOk">طب خلاص 😭</button></div>
+          `);
+            bindClick('#btnOk', () => renderKissSecondButtons());
+        }
+
+        function renderKissSecondButtons() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <div class="kiss-btn-grid" id="kissBtns2">
+              ${KISS_SECOND_BUTTONS.map(b=>`<button class="kiss-btn" data-id="${b.id}">${b.emoji} ${b.label}</button>`).join('')}
+            </div>
+            <div class="kiss-reply" id="kissReply2"></div>
+          `);
+            const grid = document.getElementById('kissBtns2');
+            KISS_SECOND_BUTTONS.forEach((b, i) => {
+                const el = grid.querySelector(`[data-id="${b.id}"]`);
+                el.addEventListener('click', () => {
+                    sfx.kiss(i);
+                    el.classList.add('bounce');
+                    kissBurst(10);
+                    document.getElementById('kissReply2').textContent = b.reply;
+                    confettiBurst(18);
+                    setTimeout(next, 1200);
+                });
+            });
+        }
+
+        /* ================================================================
+           PAGE — FINALE
+           ================================================================ */
+        function renderFinale() {
+            setCard(`
+            <div class="glow-heart">❤️</div>
+            <p class="msg-text" style="text-align:center">خلصت الحكاية يا نادية ❤️</p>
+            <p class="msg-text" style="text-align:center">بس متفرحيش...<br>زياد لسه هيستفزك عادي جدًا 😂</p>
+            <div class="btn-row"><button class="btn" id="btnRestart">أعيد الحكاية 🔄</button></div>
+          `);
+            bindClick('#btnRestart', () => {
+                screenIndex = 0;
+                renderIntro();
+                musicMood('normal');
+            });
+        }
+
+        /* ================================================================
+           ADMIN
+           ================================================================ */
+        async function renderAdmin() {
+            document.getElementById('bgLayers').style.display = 'none';
+            document.getElementById('progress-wrap').style.display = 'none';
+            app.innerHTML = `
+            <div class="admin-wrap">
+              <div class="card" style="max-width:420px; margin:0 auto;">
+                <h2 class="title" style="font-size:22px">دخول زياد فقط</h2>
+                <p class="subtitle">لوحة خاصة — مش هتظهر لنادية.</p>
+                <input type="text" id="adminPass" placeholder="كلمة السر" style="margin-bottom:16px;">
+                <div class="btn-row"><button class="btn" id="adminGo">دخول</button></div>
+                <p class="ring-msg" id="adminErr"></p>
+              </div>
+            </div>`;
+            document.getElementById('adminGo').addEventListener('click', async () => {
+                const val = document.getElementById('adminPass').value;
+                if (val !== 'ziyad-2026') {
+                    document.getElementById('adminErr').textContent = 'كلمة السر غلط.';
+                    return;
+                }
+                await showAdminData();
+            });
+        }
+
+        async function showAdminData() {
+            let rows = [];
+            try {
+                if (window.storage) {
+                    const listed = await window.storage.list('answer:', true);
+                    const keys = listed?.keys || [];
+                    for (const k of keys) {
+                        try {
+                            const r = await window.storage.get(k, true);
+                            if (r?.value) rows.push(JSON.parse(r.value));
+                        } catch (e) {}
+                    }
+                }
+            } catch (e) {}
+            rows.sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''));
+            const csv = ['stage,questionId,questionText,answer,timestamp']
+                .concat(rows.map(r => [r.stage, r.questionId, `"${(r.questionText||'').replace(/"/g,'""')}"`,
+                    `"${String(r.answer||'').replace(/"/g,'""')}"`, r.timestamp
+                ].join(',')))
+                .join('\n');
+            app.innerHTML = `
+            <div class="admin-wrap">
+              <div class="card" style="max-width:900px;">
+                <h2 class="title" style="font-size:22px">إجابات نادية</h2>
+                <div class="admin-toolbar">
+                  <input type="text" id="adminSearch" placeholder="بحث في الإجابات...">
+                  <button class="btn secondary" id="expJson">تصدير JSON</button>
+                  <button class="btn secondary" id="expCsv">تصدير CSV</button>
+                </div>
+                <div style="overflow-x:auto;">
+                  <table class="admin-table" id="adminTable">
+                    <thead><tr><th>المرحلة</th><th>السؤال</th><th>الإجابة</th><th>الوقت</th></tr></thead>
+                    <tbody>${rows.map(r=>`<tr><td>${r.stage}</td><td>${r.questionText||''}</td><td>${r.answer===''?'<i>تخطي</i>':(r.answer||'')}</td><td>${r.timestamp||''}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد إجابات بعد.</td></tr>'}</tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card" style="max-width:900px; margin-top:22px; text-align:right;">
+                <h2 class="title" style="font-size:20px">تعديل نصوص "زياد شايفك إزاي"</h2>
+                <p class="subtitle" style="margin:0 0 18px;">عدّلي الجمل الخمسة تحت، ثم احفظي — هتتحدث في الموقع فورًا.</p>
+                <div id="seenEditor" style="display:flex; flex-direction:column; gap:14px;">
+                  ${SEEN_ITEMS.map((item,i)=>`
+                    <div>
+                      <div class="q-number">${item.emoji} ${item.id}</div>
+                      <textarea id="seenEdit-${i}" rows="3">${item.text}</textarea>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="btn-row" style="margin-top:18px;"><button class="btn" id="saveSeenTexts">حفظ التعديلات</button></div>
+                <p class="ring-msg" id="seenSaveMsg" style="min-height:20px; margin-top:8px;"></p>
+              </div>
+            </div>`;
+            document.getElementById('adminSearch').addEventListener('input', (e) => {
+                const q = e.target.value.trim();
+                document.querySelectorAll('#adminTable tbody tr').forEach(tr => {
+                    tr.style.display = tr.textContent.includes(q) ? '' : 'none';
+                });
+            });
+            document.getElementById('expJson').addEventListener('click', () => downloadFile('nadia-answers.json',
+                JSON.stringify(rows, null, 2), 'application/json'));
+            document.getElementById('expCsv').addEventListener('click', () => downloadFile('nadia-answers.csv', csv,
+                'text/csv'));
+            document.getElementById('saveSeenTexts').addEventListener('click', async () => {
+                const texts = SEEN_ITEMS.map((_, i) => document.getElementById('seenEdit-' + i).value);
+                try {
+                    if (window.storage) { await window.storage.set('content:seenItems', JSON.stringify(texts),
+                        true); }
+                    SEEN_ITEMS = SEEN_ITEMS.map((item, i) => ({ ...item, text: texts[i] }));
+                    document.getElementById('seenSaveMsg').textContent = 'اتحفظ ✅';
+                } catch (e) {
+                    document.getElementById('seenSaveMsg').textContent = 'حصل خطأ في الحفظ.';
+                }
+            });
+        }
+
+        function downloadFile(name, content, type) {
+            const blob = new Blob([content], { type });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        /* ================================================================
+           CONTENT OVERRIDES
+           ================================================================ */
+        async function loadContentOverrides() {
+            try {
+                if (!window.storage) return;
+                const r = await window.storage.get('content:seenItems', true);
+                if (r?.value) {
+                    const parsed = JSON.parse(r.value);
+                    if (Array.isArray(parsed)) {
+                        SEEN_ITEMS = SEEN_ITEMS.map((item, i) => parsed[i] ? { ...item, text: parsed[i] } : item);
+                    }
+                }
+            } catch (e) { /* no overrides yet */ }
+        }
+
+        /* ================================================================
+           BOOT
+           ================================================================ */
+        (async function boot() {
+            await loadContentOverrides();
+            if (location.hash === '#admin-ziyad') {
+                renderAdmin();
+            } else {
+                renderIntro();
+            }
+        })();
+    </script>
+
+</body>
+</html>

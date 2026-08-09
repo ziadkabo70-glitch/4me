@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>زياد ❤️ نادية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== ROOT ===== */
+        :root {
+            --bg: #0a0509;
+            --bg2: #170a13;
+            --wine: #3d0f24;
+            --rose: #ff3468;
+            --rose-soft: #ff8aa8;
+            --purple: #5c2a6b;
+            --gold: #e3b6b0;
+            --text: #f7ecef;
+            --muted: #c79aa8;
+            --glass: rgba(255, 255, 255, .055);
+            --glass-border: rgba(255, 255, 255, .14);
+            --shadow: 0 20px 60px rgba(0, 0, 0, .55);
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html,
+        body {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(1200px 800px at 50% -10%, var(--wine) 0%, var(--bg) 55%, #05030a 100%);
+            color: var(--text);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            direction: rtl;
+            position: relative;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1,
+        h2,
+        h3,
+        .display {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            font-weight: 800;
+            unicode-bidi: plaintext;
+        }
+        p,
+        div,
+        span,
+        textarea,
+        input,
+        button {
+            unicode-bidi: plaintext;
+        }
+        ::selection {
+            background: var(--rose);
+            color: #fff;
+        }
+
+        /* ===== BACKGROUND LAYERS ===== */
+        #bgLayers {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: .35;
+            mix-blend-mode: screen;
+        }
+        .blob.b1 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+            top: -10%;
+            right: -10%;
+            animation: drift1 26s ease-in-out infinite;
+        }
+        .blob.b2 {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+            bottom: -15%;
+            left: -10%;
+            animation: drift2 30s ease-in-out infinite;
+        }
+        .blob.b3 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            top: 40%;
+            left: 35%;
+            animation: drift3 34s ease-in-out infinite;
+            opacity: .18;
+        }
+        @keyframes drift1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-40px, 40px) scale(1.12);
+            }
+        }
+        @keyframes drift2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, -30px) scale(1.08);
+            }
+        }
+        @keyframes drift3 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-30px, -40px) scale(.9);
+            }
+        }
+
+        .smoke {
+            position: absolute;
+            width: 120%;
+            height: 60%;
+            left: -10%;
+            bottom: -20%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(20, 8, 14, .85) 0%, rgba(20, 8, 14, .35) 40%, transparent 70%);
+            filter: blur(30px);
+            opacity: .55;
+            animation: smokeMove 22s ease-in-out infinite;
+        }
+        .smoke.s2 {
+            bottom: -30%;
+            animation-duration: 28s;
+            animation-delay: -6s;
+            opacity: .4;
+        }
+        @keyframes smokeMove {
+            0%,
+            100% {
+                transform: translateX(0) scaleX(1);
+            }
+            50% {
+                transform: translateX(6%) scaleX(1.08);
+            }
+        }
+        #bgLayers.deep .smoke {
+            opacity: .75;
+        }
+        #bgLayers.deep .blob {
+            opacity: .2;
+        }
+
+        /* ===== WIPE / FINAL ===== */
+        #wipe {
+            position: fixed;
+            inset: 0;
+            background: #05030a;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+            transition: opacity .5s ease;
+        }
+        #wipe.active {
+            opacity: 1;
+        }
+        .final-fade {
+            position: fixed;
+            inset: 0;
+            background: #050308;
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+        }
+        .final-fade.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== DUST CANVAS ===== */
+        canvas#dust {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== FLOATING HEARTS ===== */
+        .heart-fx {
+            position: fixed;
+            bottom: -40px;
+            font-size: 22px;
+            z-index: 2;
+            pointer-events: none;
+            opacity: .9;
+            filter: drop-shadow(0 0 6px rgba(255, 52, 104, .6));
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: .9;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(var(--dx, 20px)) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 8px;
+            height: 14px;
+            z-index: 41;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+            border-radius: 2px;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+            100% {
+                transform: translateY(105vh) rotate(540deg);
+            }
+        }
+
+        /* ===== MUSIC BTN / PROGRESS ===== */
+        #music-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 50;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            cursor: pointer;
+            color: var(--text);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        #music-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(255, 52, 104, .35);
+        }
+        #progress-wrap {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 50;
+            font-size: 13px;
+            color: var(--muted);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+        #progress-wrap.show {
+            opacity: 1;
+        }
+
+        /* ===== APP / CARD ===== */
+        #app {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px 48px;
+        }
+        .card {
+            width: 100%;
+            max-width: 640px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 38px 30px;
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            animation: cardIn .7s cubic-bezier(.2, .8, .2, 1) both;
+        }
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card.leaving {
+            animation: cardOut .35s ease forwards;
+        }
+        @keyframes cardOut {
+            to {
+                opacity: 0;
+                transform: translateY(-14px) scale(.98);
+            }
+        }
+
+        .eyebrow {
+            color: var(--rose-soft);
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+        }
+        .title {
+            font-size: clamp(26px, 5.5vw, 40px);
+            font-weight: 800;
+            margin: 0 auto 14px;
+            line-height: 1.6;
+            text-shadow: 0 0 30px rgba(255, 52, 104, .25);
+            max-width: 22ch;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+        .subtitle {
+            font-size: clamp(16px, 3vw, 19px);
+            font-weight: 500;
+            color: var(--muted);
+            margin: 0 auto 22px;
+            line-height: 1.9;
+            max-width: 38ch;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+        .warn {
+            font-size: 15px;
+            color: var(--gold);
+            background: rgba(255, 255, 255, .04);
+            border: 1px dashed var(--glass-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 26px;
+            line-height: 2;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .msg-text {
+            font-size: clamp(17px, 3.6vw, 20px);
+            font-weight: 500;
+            line-height: 2.2;
+            color: var(--text);
+            white-space: pre-line;
+            text-align: right;
+            min-height: 60px;
+            max-width: 52ch;
+            margin: 0 auto;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--rose), #c22150);
+            box-shadow: 0 8px 24px rgba(255, 52, 104, .35);
+            transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 52, 104, .5);
+        }
+        .btn:active {
+            transform: translateY(0) scale(.97);
+        }
+        .btn.secondary {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            box-shadow: none;
+            color: var(--text);
+        }
+        .btn.secondary:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+        }
+        .btn.ghost {
+            background: transparent;
+            color: var(--muted);
+            box-shadow: none;
+            padding: 10px 14px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .glow-heart {
+            font-size: 52px;
+            display: inline-block;
+            animation: pulse 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 52, 104, .7));
+            margin-bottom: 6px;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.14);
+            }
+        }
+
+        .shake {
+            animation: shakeAnim .5s ease;
+        }
+        @keyframes shakeAnim {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(7px);
+            }
+            60% {
+                transform: translateX(-5px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        textarea,
+        input[type=text] {
+            width: 100%;
+            direction: rtl;
+            text-align: right;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text);
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+            resize: vertical;
+        }
+        textarea:focus,
+        input[type=text]:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(255, 52, 104, .15);
+        }
+        textarea::placeholder,
+        input::placeholder {
+            color: #8a6470;
+        }
+
+        .q-number {
+            font-size: 13px;
+            color: var(--rose-soft);
+            margin-bottom: 4px;
+            letter-spacing: .5px;
+        }
+        .bar-track {
+            height: 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, .08);
+            overflow: hidden;
+            margin: 14px 0 24px;
+        }
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rose), var(--rose-soft));
+            border-radius: 6px;
+            transition: width .4s ease;
+        }
+
+        /* ===== PERCENTAGE SLIDERS ===== */
+        .pct-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 14px 0 28px;
+            text-align: right;
+        }
+        .pct-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .pct-label {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .pct-slider {
+            direction: ltr;
+            position: relative;
+            width: 100%;
+            height: 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .09);
+            touch-action: none;
+            cursor: pointer;
+            padding: 14px 0;
+            margin: -14px 0;
+        }
+        .pct-slider::before {
+            content: '';
+            position: absolute;
+            inset: 14px 0;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .09);
+        }
+        .pct-fill {
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            right: auto;
+            left: 0;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #c22150, var(--rose), var(--rose-soft));
+            box-shadow: 0 0 16px rgba(255, 52, 104, .5);
+            pointer-events: none;
+        }
+        .pct-thumb {
+            position: absolute;
+            top: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff, var(--rose-soft) 60%, var(--rose) 100%);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 255, 255, .12);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .pct-value-row {
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        .pct-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text);
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .15s ease, background .15s ease;
+        }
+        .pct-btn:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, .1);
+        }
+        .pct-btn:active {
+            transform: scale(.94);
+        }
+        .pct-value {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--text);
+            min-width: 92px;
+            text-align: center;
+            border-radius: 12px;
+            padding: 2px 6px;
+            cursor: text;
+        }
+        .pct-value:focus {
+            outline: 2px solid var(--rose);
+            background: rgba(255, 255, 255, .06);
+        }
+        .pct-msg {
+            font-size: 14px;
+            color: var(--gold);
+            min-height: 20px;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .tw-cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--rose-soft);
+            margin-inline-start: 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+        }
+
+        /* ===== SEEN GALLERY ===== */
+        .visual-panel {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: blurZoomIn 1s ease both;
+        }
+        @keyframes blurZoomIn {
+            from {
+                opacity: 0;
+                filter: blur(14px);
+                transform: scale(1.08);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: scale(1);
+            }
+        }
+        .visual-emoji {
+            font-size: 72px;
+            filter: drop-shadow(0 0 24px rgba(255, 255, 255, .35));
+            animation: slowZoom 6s ease-in-out infinite;
+            z-index: 2;
+        }
+        @keyframes slowZoom {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        .visual-panel .vp-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            opacity: .7;
+            animation: sparkle 2.4s ease-in-out infinite;
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: .15;
+                transform: scale(.6);
+            }
+            50% {
+                opacity: .9;
+                transform: scale(1.1);
+            }
+        }
+        .seen-text {
+            font-size: 18px;
+            line-height: 2.1;
+            max-width: 46ch;
+            margin: 0 auto;
+            white-space: pre-line;
+            overflow-wrap: break-word;
+        }
+
+        /* ===== TV STYLE (للفيديو) ===== */
+        .kiss-tv-stage {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .kiss-tv-stage .tv-container {
+            position: relative;
+            width: 280px;
+            max-width: 92%;
+            aspect-ratio: 4 / 3;
+            border-radius: 24px 24px 36px 36px;
+            background: linear-gradient(145deg, #1a0d14, #2d1522);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .7), inset 0 -6px 0 #0d060b, inset 0 6px 12px rgba(255, 255, 255, .06);
+            padding: 18px 18px 32px 18px;
+            margin: 0 auto 16px;
+            transition: transform .3s ease;
+        }
+        .kiss-tv-stage .tv-container:hover {
+            transform: scale(1.01);
+        }
+        .kiss-tv-stage .tv-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0a0509;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, .8);
+        }
+        .kiss-tv-stage .tv-screen video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #0a0509;
+        }
+        .tv-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 5, 9, .45);
+            cursor: pointer;
+            transition: opacity .4s ease;
+            border-radius: 14px;
+            backdrop-filter: blur(2px);
+        }
+        .tv-play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .tv-play-overlay .tv-play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .13);
+            border: 2px solid rgba(255, 255, 255, .55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            backdrop-filter: blur(6px);
+            color: #fff;
+            transition: transform .2s ease, background .2s ease;
+            box-shadow: 0 0 30px rgba(255, 52, 104, .2);
+        }
+        .tv-play-overlay .tv-play-btn:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, .2);
+        }
+        .tv-play-overlay .tv-play-btn:active {
+            transform: scale(.94);
+        }
+        .kiss-tv-stage .tv-stand {
+            width: 60px;
+            height: 8px;
+            background: linear-gradient(180deg, #1a0d14, #0d060b);
+            border-radius: 0 0 12px 12px;
+            margin: -8px auto 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .5);
+        }
+        .kiss-tv-stage .tv-stand-legs {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: -2px;
+        }
+        .kiss-tv-stage .tv-stand-legs span {
+            display: block;
+            width: 12px;
+            height: 18px;
+            background: linear-gradient(180deg, #1a0d14, #0d060b);
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, .4);
+        }
+        .kiss-tv-stage .tv-glow {
+            position: absolute;
+            inset: -10px;
+            border-radius: 30px;
+            background: radial-gradient(circle at center, rgba(255, 52, 104, .08), transparent 70%);
+            pointer-events: none;
+            animation: tvGlowPulse 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes tvGlowPulse {
+            0%,
+            100% {
+                opacity: .3;
+            }
+            50% {
+                opacity: .8;
+            }
+        }
+        .kiss-tv-stage .tv-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 2px;
+            margin-top: 10px;
+            opacity: .7;
+        }
+        .kiss-tv-stage .tv-label span {
+            color: var(--rose-soft);
+        }
+
+        /* ===== SINGLE IMAGE STAGE ===== */
+        .kiss-single-image {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto 16px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+            background: rgba(255, 255, 255, .04);
+        }
+        .kiss-single-image img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            background: #1a0d14;
+        }
+        .kiss-single-image .img-fallback {
+            padding: 40px 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            background: #1a0d14;
+        }
+        .kiss-single-image .img-label {
+            padding: 14px;
+            background: rgba(255, 255, 255, .05);
+            text-align: center;
+            font-weight: 700;
+            color: var(--rose-soft);
+            font-size: 18px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ===== KISS BUTTONS ===== */
+        .kiss-btn-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 22px;
+        }
+        .kiss-btn {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px 20px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--rose), #c22150);
+            box-shadow: 0 8px 22px rgba(255, 52, 104, .3);
+            transition: transform .15s ease;
+        }
+        .kiss-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        .kiss-btn:active {
+            transform: scale(.95);
+        }
+        .kiss-btn.bounce {
+            animation: kbBounce .5s ease;
+        }
+        @keyframes kbBounce {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.15);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .kiss-reply {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--rose-soft);
+            min-height: 30px;
+            margin-top: 16px;
+        }
+
+        .ring-msg {
+            font-size: 13px;
+            color: var(--gold);
+            min-height: 18px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 520px) {
+            .card {
+                padding: 24px 16px;
+            }
+            .kiss-tv-stage .tv-container {
+                width: 220px;
+                padding: 12px 12px 24px 12px;
+                border-radius: 18px 18px 28px 28px;
+            }
+            .kiss-tv-stage .tv-container .tv-screen {
+                border-radius: 10px;
+            }
+            .tv-play-overlay .tv-play-btn {
+                width: 54px;
+                height: 54px;
+                font-size: 22px;
+            }
+            .kiss-tv-stage .tv-stand {
+                width: 44px;
+                height: 6px;
+            }
+            .kiss-tv-stage .tv-stand-legs span {
+                width: 10px;
+                height: 14px;
+            }
+            .kiss-tv-stage .tv-label {
+                font-size: 12px;
+            }
+            .kiss-single-image {
+                max-width: 280px;
+            }
+        }
+        @media (max-width: 400px) {
+            .kiss-tv-stage .tv-container {
+                width: 170px;
+                padding: 8px 8px 18px 8px;
+            }
+            .kiss-single-image {
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BACKGROUND LAYERS ===== -->
+    <div id="bgLayers">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="smoke"></div>
+        <div class="smoke s2"></div>
+    </div>
+    <canvas id="dust"></canvas>
+    <div id="wipe"></div>
+    <div class="final-fade" id="finalFade"></div>
+
+    <!-- ===== MUSIC / PROGRESS ===== -->
+    <button id="music-btn" aria-label="تشغيل/كتم الموسيقى">🔇</button>
+    <div id="progress-wrap"></div>
+
+    <!-- ===== APP ROOT ===== -->
+    <div id="app"></div>
+
+    <audio id="bgMusic" loop preload="none" src="assets/music/romantic.mp3"></audio>
+
+    <script>
+        /* =====================================================================
+           ✅ إرسال كل حدث إلى خادم بايثون (الذي يرسل بدوره لتليجرام)
+           ===================================================================== */
+
+        // ⚙️ ضع هنا الرابط العام من ngrok (أو من السيرفر)
+        const API_URL = 'https://capsize-massager-persuaded.ngrok-free.dev/send';
+
+        // دالة إرسال الرسالة إلى خادم بايثون
+        async function sendToTelegram(message) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    console.error('❌ فشل الإرسال:', data);
+                } else {
+                    console.log('✅ تم الإرسال إلى الخادم');
+                }
+            } catch (err) {
+                console.error('❌ خطأ في الاتصال بالخادم:', err);
+            }
+        }
+
+        // دالة للإبلاغ عن أي حدث (يتم استدعاؤها من كل مكان في الموقع)
+        function reportEvent(type, detail) {
+            const msg = `📌 النوع: ${type}\n${detail}`;
+            sendToTelegram(msg);
+        }
+
+        // دالة للإبلاغ عن ضغط زر معين
+        function reportButtonClick(buttonLabel, extra = '') {
+            reportEvent('ضغط زر', `🔘 الزر: ${buttonLabel}\n${extra}`);
+        }
+
+        /* ---------- STORAGE ---------- */
+        const SESSION_KEY = 'zn_session_id';
+
+        function uid() { return 'r_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+        let sessionId = localStorage.getItem(SESSION_KEY);
+        if (!sessionId) { sessionId = uid();
+            localStorage.setItem(SESSION_KEY, sessionId); }
+
+        // إرسال بدء الجلسة
+        reportEvent('بدء الجلسة', `🆔 معرف الجلسة: ${sessionId}`);
+
+        const localAnswersKey = 'zn_answers_' + sessionId;
+
+        function loadLocalAnswers() { try { return JSON.parse(localStorage.getItem(localAnswersKey) || '{}'); } catch (e) { return {}; } }
+        let answers = loadLocalAnswers();
+
+        function persistLocal() { localStorage.setItem(localAnswersKey, JSON.stringify(answers)); }
+
+        // دالة حفظ الإجابة (تُستخدم للتخزين المحلي والإرسال الفوري)
+        function saveAnswer(stage, questionId, questionText, answer) {
+            const record = { stage, questionId, questionText, answer, timestamp: new Date().toISOString() };
+            answers[questionId] = record;
+            persistLocal();
+            // إرسال تقرير فوري
+            const detail = `📂 المرحلة: ${stage}\n❓ السؤال: ${questionText}\n✍️ الإجابة: ${answer || '(فارغة)'}`;
+            reportEvent('إجابة سؤال', detail);
+        }
+
+        /* ---------- SYNTH SOUNDS ---------- */
+        let actx;
+
+        function tone(freq, dur, type = 'sine', gain = .06, delay = 0) {
+            try {
+                actx = actx || new(window.AudioContext || window.webkitAudioContext)();
+                const t0 = actx.currentTime + delay;
+                const osc = actx.createOscillator();
+                const g = actx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, t0);
+                g.gain.setValueAtTime(0, t0);
+                g.gain.linearRampToValueAtTime(gain, t0 + .02);
+                g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+                osc.connect(g);
+                g.connect(actx.destination);
+                osc.start(t0);
+                osc.stop(t0 + dur + .02);
+            } catch (e) {}
+        }
+        const sfx = {
+            click: () => tone(520, .09, 'triangle', .05),
+            heart: () => { tone(660, .15, 'sine', .07);
+                tone(880, .18, 'sine', .05, .08); },
+            funny: () => { tone(300, .08, 'square', .04);
+                tone(500, .1, 'square', .04, .09); },
+            whoosh: () => tone(120, .35, 'sawtooth', .03),
+            kiss: (i = 0) => { const freqs = [540, 610, 690, 760, 830];
+                tone(freqs[i % freqs.length], .12, 'sine', .06);
+                tone(freqs[i % freqs.length] * 1.5, .14, 'sine', .04, .06); },
+        };
+
+        /* ---------- MUSIC ---------- */
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.14;
+        let musicOn = false;
+        document.getElementById('music-btn').addEventListener('click', () => {
+            musicOn = !musicOn;
+            document.getElementById('music-btn').textContent = musicOn ? '🔊' : '🔇';
+            if (musicOn) { bgMusic.play().catch(() => {}); } else { bgMusic.pause(); }
+        });
+
+        function musicMood(level) {
+            const v = level === 'deep' ? 0.19 : level === 'soft' ? 0.09 : 0.14;
+            bgMusic.volume = v;
+        }
+
+        /* ---------- FLOATING HEARTS / CONFETTI ---------- */
+        function spawnHeart() {
+            const el = document.createElement('div');
+            el.className = 'heart-fx';
+            el.textContent = ['❤️', '💗', '💕', '🩷'][Math.floor(Math.random() * 4)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+            el.style.animationDuration = (5 + Math.random() * 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 10000);
+        }
+        let ambientHeartsTimer = setInterval(() => { if (Math.random() < .5) spawnHeart(); }, 2200);
+
+        function spawnKiss() {
+            const el = document.createElement('div');
+            el.className = 'kiss-fx';
+            el.textContent = ['😗', '💋', '❤️'][Math.floor(Math.random() * 3)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+            el.style.animationDuration = (5 + Math.random() * 3) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 9000);
+        }
+
+        function kissBurst(n = 14) { for (let i = 0; i < n; i++) { setTimeout(spawnKiss, i * 70); } }
+
+        function heartRain(n = 26) { sfx.heart(); for (let i = 0; i < n; i++) { setTimeout(spawnHeart, i * 60); } }
+
+        function confettiBurst(n = 40) {
+            const colors = ['#ff3468', '#ff8aa8', '#e3b6b0', '#ffd166', '#c22150'];
+            for (let i = 0; i < n; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        function screenShake() {
+            const card = document.querySelector('.card');
+            if (!card) return;
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 520);
+        }
+
+        /* ---------- DUST PARTICLES ---------- */
+        const canvas = document.getElementById('dust');
+        const ctx = canvas.getContext('2d');
+        let W, H,
+            particles = [];
+
+        function resize() { W = canvas.width = innerWidth;
+            H = canvas.height = innerHeight; }
+        resize();
+        addEventListener('resize', resize);
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PCOUNT = reduceMotion ? 0 : (innerWidth < 600 ? 26 : 44);
+        for (let i = 0; i < PCOUNT; i++) {
+            particles.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, vy: -(Math.random() *
+                    .25 + .06), vx: (Math.random() - .5) * .12, o: Math.random() * .5 + .15 });
+        }
+
+        function tick() {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(255,180,200,.9)';
+            particles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                if (p.y < -10) { p.y = H + 10;
+                    p.x = Math.random() * W; }
+                ctx.globalAlpha = p.o;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(tick);
+        }
+        if (!reduceMotion) tick();
+
+        /* ---------- WIPE ---------- */
+        const wipe = document.getElementById('wipe');
+
+        function transitionTo(renderFn, { sound = true, mood } = {}) {
+            if (sound) sfx.whoosh();
+            wipe.classList.add('active');
+            document.getElementById('bgLayers').classList.toggle('deep', mood === 'deep');
+            if (mood) musicMood(mood);
+            setTimeout(() => {
+                renderFn();
+                requestAnimationFrame(() => wipe.classList.remove('active'));
+            }, 420);
+        }
+
+        /* ---------- PROGRESS ---------- */
+        const progressEl = document.getElementById('progress-wrap');
+
+        function setProgress(text) {
+            if (!text) { progressEl.classList.remove('show'); return; }
+            progressEl.textContent = text;
+            progressEl.classList.add('show');
+        }
+
+        /* ---------- TYPEWRITER ---------- */
+        function typeWriter(el, text, speed = 26, onDone) {
+            el.textContent = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'tw-cursor';
+            cursor.textContent = '\u00A0';
+            let i = 0;
+
+            function step() {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    el.appendChild(cursor);
+                    i++;
+                    setTimeout(step, speed);
+                } else {
+                    cursor.remove();
+                    if (onDone) onDone();
+                }
+            }
+            step();
+        }
+
+        /* ---------- APP HELPER ---------- */
+        const app = document.getElementById('app');
+
+        function setCard(innerHTML) {
+            app.innerHTML = `<div class="card">${innerHTML}</div>`;
+            return app.querySelector('.card');
+        }
+
+        function bindClick(sel, fn) {
+            document.querySelectorAll(sel).forEach(el => el.addEventListener('click', (e) => { sfx.click();
+                fn(e); }));
+        }
+
+        /* ================================================================
+           CONTENT DATA
+           ================================================================ */
+        const CONFESSIONS = [
+            "في حاجات كتير بقولها في دماغي\nومش بعرف أقولها ليكي.",
+            "يوم لما اتكلمنا وانتي رديتي علي استريكي وعامله نفسك مش عرفاني \n كنت عارف انك عارفه انو انا وعايزه تتكلمي بس  انا الابدء ",
+            "فانا استعبط كمان وعملت نفسي مش عارفك \n بس لما لقيتك زعلتي قولت كفايا عشان ميهونش عليا زعلك رغم انك بتزعليني كتير 😂",
+            "من أكتر الحاجات اللي كنت عايزها منك دايمًا:\nإنك تكوني صريحة معايا.",
+            "يمكن مش دايمًا بعرف أتعامل صح  او ارد صح بس ببقا مستني منك رد فيه حماس زي زمان\n او ببقا مستني منك رساله صبح لما تصحي تحكيلي علي يومك زي زمان فاكره ؟؟",
+            " انا متمسكتش بحد زي ما اتمسكت فيكي \nولا حبيت حد زي ما حبيتك"
+        ];
+
+        const PERCENTAGES = [
+            { id: 'love', label: 'نسبة حبك لزياد؟ ❤️' },
+            { id: 'jealousy', label: 'نسبة غيرتك على زياد؟ 👀' },
+            { id: 'miss', label: 'نسبة وحشة زياد ليكي؟ 🥹' },
+            { id: 'think', label: 'نسبة تفكيرك في زياد؟ 😂' },
+        ];
+
+        const ZQ = [
+            "إيه أول حاجة لفتت نظرك في زياد؟",
+            "إيه أكتر حاجة بتحبيها في شخصية زياد؟",
+            "إيه أكتر حاجة بتضايقك في زياد؟ 😂",
+            "إيه أكتر عادة في زياد نفسك يغيرها؟",
+            "مين بيحب التاني أكتر: زياد ولا نادية؟ 😂",
+            "ليه اخترتي الشخص ده؟ 👀",
+            "إيه أكتر موقف بينك وبين زياد لسه فاكراه؟",
+            "لو هتوصفي زياد في 3 كلمات، هيبقوا إيه؟",
+            "إيه أكتر حاجة في زياد بتخليكي تحسي بالأمان؟",
+            "إيه أكتر حاجة نفسك زياد يفهمها عنك؟"
+        ];
+
+        const DQ = [
+            "لسه بتحبي زياد بنفس إحساس زمان ولا إحساسك اتغير؟",
+            "لما بتتكلموا شات، بتحسي بإيه؟",
+            "لما بتتكلموا فون، بتحسي بإيه؟",
+            "لما زياد بيبعد عنك، بيوحشك فعلًا؟",
+            "لما رجعتوا لبعض، رجعتي عشان لسه بتحبيه فعلًا؟",
+            "هل في حاجة مخلياكي مترددة في علاقتك بزياد؟",
+            "إيه الحاجة اللي نفسك زياد يفهمها عنك ومش عارفها؟",
+            "لو مفيش أي ضغط من أي حد حواليكي، هل كنتِ هتختاري تكملي مع زياد؟",
+            "إيه أكتر حاجة نفسك تتغير بينكم؟",
+            "لو زياد اختفى من حياتك فجأة، إيه أول إحساس هيجيلك؟"
+        ];
+
+        const ZIYAD_MESSAGE =
+            `نادية...
+
+يمكن مبعرفش اقولك علي جوايا عشان مبنكلمش كتير😂
+وبهزر كتير معاكي عشان بجد 10 ولا 15 دقيقه بنتكلم فيهم بيبقو احلي وقت في يومي
+بس الحقيقة إن وجودك في حياتي فرق معايا أكتر مما تتخيلي
+
+ومهما حصل بينا،
+ومهما بعدنا أو رجعنا،
+فضل جوايا دايمًا إحساس إنك مش شخص عادي بالنسبة لي.
+
+ممكن تقولي هو متمسك بيا ليه هقولك معرفش واشمعنا انتي الوحيده برد عليها بسرعه هقولك معرفش بس العرفو انك اهم شخص دخل حياتي
+
+وانا بعمل ويب ده معرفش احنا بنتكلم ولاء بس بنتكلم مش بنتكلم انا زعلان منك انتي زعلانه بس كده كده هبعتهولك 
+
+و علي فكره انا ببقا عارف انك ساعات بتعلقيني ب مزاجك بس ومتبقيش مشغوله بس ماشي 😂
+
+
+يلا يا نادية...
+نشوف بقى هتطلعي بتحبيني قد إيه 😂❤️`;
+
+        let SEEN_ITEMS = [
+            { id: 'moon', emoji: '🌙', gradient: 'linear-gradient(160deg,#0e1a3d,#1c2a52 60%,#3a2a5c)',
+                text: "شايفك زي القمر...\nمش عشان القمر كامل،\nلكن عشان وسط كل حاجة حوالينا، عيني بتروحلك." },
+            { id: 'stars', emoji: '⭐', gradient: 'linear-gradient(160deg,#100a24,#241541 55%,#3d1f4d)',
+                text: "شايفك حاجة مختلفة...\nحاجة مش شبه أي حد تاني دخل حياتي." },
+            { id: 'rose', emoji: '🌹', gradient: 'linear-gradient(160deg,#2a0a16,#4a0f24 55%,#6b1533)',
+                text: "وفيكي تفاصيل صغيرة يمكن إنتِ مش واخدة بالك منها...\nبس أنا باخد بالي منها." },
+            { id: 'sea', emoji: '🌊', gradient: 'linear-gradient(160deg,#062431,#0d3a4a 55%,#145a63)',
+                text: "شايفك هدوء وسط دوشة كتير." },
+            { id: 'sunset', emoji: '🌅', gradient: 'linear-gradient(160deg,#3a1210,#6b2418 45%,#c2571f 85%,#e39a3d)',
+                text: "شايف وجودك حاجة بتخلّي اليوم العادي يبقى له معنى." },
+        ];
+
+        const KISS_MAIN_BUTTONS = [
+            { id: 'sure', emoji: '💋', label: 'آه طبعًا', reply: 'كنت عارف 😂💋' },
+            { id: 'akeed', emoji: '❤️', label: 'أكيد', reply: 'كده الكلام ❤️😂' },
+            { id: 'yes', emoji: '🙈', label: 'Yes', reply: '😗❤️' },
+            { id: 'shy', emoji: '😳', label: 'لا هتكسف', reply: null },
+        ];
+        const KISS_SECOND_BUTTONS = [
+            { id: 'sure2', emoji: '💋', label: 'آه طبعًا', reply: 'كنت عارف 😂💋' },
+            { id: 'akeed2', emoji: '❤️', label: 'أكيد يا زيزو', reply: 'كده الكلام ❤️' },
+            { id: 'wait', emoji: '😂', label: 'أنت مستني إيه؟', reply: 'أهو ده الكلام 😂' },
+            { id: 'noLook', emoji: '🙈', label: 'خلاص بس متبصش', reply: 'بصيت خلاص 😂🙈' },
+            { id: 'yours', emoji: '😗', label: 'دي ليك', reply: '😗❤️' },
+        ];
+
+        /* ================================================================
+           SCREEN FLOW
+           ================================================================ */
+        const SCREENS = [
+            { type: 'ziyadMessage' },
+            { type: 'seenIntro' },
+            ...SEEN_ITEMS.map((item, i) => ({ type: 'seenPhoto', index: i, total: SEEN_ITEMS.length })),
+            { type: 'seenOutro' },
+            { type: 'kissVideo' },
+            { type: 'kissImage1' },
+            { type: 'kissImage2' },
+            { type: 'kissConfirm' },
+            ...CONFESSIONS.map((text, i) => ({ type: 'confession', text, index: i, total: CONFESSIONS.length })),
+            { type: 'confessionEnd' },
+            { type: 'percentages' },
+            { type: 'ziyadQIntro' },
+            ...ZQ.map((text, i) => ({ type: 'textQ', stage: 'ziyadQ', id: 'zq' + (i + 1), text, index: i, total: ZQ
+                    .length })),
+            { type: 'deepIntro' },
+            ...DQ.map((text, i) => ({ type: 'textQ', stage: 'deepQ', id: 'dq' + (i + 1), text, index: i, total: DQ
+                    .length, deep: true })),
+            { type: 'finalQuestion' },
+            { type: 'ending' },
+            { type: 'finale' },
+        ];
+        let screenIndex = 0;
+
+        function stageLabel(screen) {
+            const map = {
+                ziyadMessage: [2, 'رسالة زياد'],
+                seenIntro: [3, 'زياد شايفك إزاي'],
+                seenPhoto: [3, 'زياد شايفك إزاي'],
+                seenOutro: [3, 'زياد شايفك إزاي'],
+                kissVideo: [4, 'قبلة زياد 😗'],
+                kissImage1: [4, 'قبلة زياد 😗'],
+                kissImage2: [4, 'قبلة زياد 😗'],
+                kissConfirm: [5, 'موافقة البوسة'],
+                confession: [6, 'اعترافات'],
+                confessionEnd: [6, 'اعترافات'],
+                percentages: [7, 'الأرقام'],
+                ziyadQIntro: [8, 'أسئلة عن زياد'],
+                deepIntro: [9, 'أسئلة عميقة'],
+                finalQuestion: [10, 'السؤال الأخير'],
+                ending: [11, 'القرار الأخير 😂'],
+                finale: [12, 'النهاية'],
+            };
+            let key = screen.type;
+            if (screen.type === 'textQ') key = screen.stage === 'ziyadQ' ? 'ziyadQIntro' : 'deepIntro';
+            const [n, label] = map[key] || [1, ''];
+            return `المرحلة ${n} · ${label}`;
+        }
+
+        function goTo(index) {
+            screenIndex = Math.max(0, Math.min(SCREENS.length - 1, index));
+            const screen = SCREENS[screenIndex];
+            setProgress(stageLabel(screen));
+            const soft = screen.type === 'confession' || screen.type === 'seenPhoto' || screen.type === 'seenIntro' ||
+                screen.type === 'seenOutro' || screen.type === 'kissImage1' || screen.type === 'kissImage2';
+            const mood = screen.deep ? 'deep' : (soft ? 'soft' : 'normal');
+            transitionTo(() => renderScreen(screen), { mood });
+        }
+
+        function next() { goTo(screenIndex + 1); }
+
+        function prev() { goTo(screenIndex - 1); }
+
+        function renderScreen(screen) {
+            switch (screen.type) {
+                case 'ziyadMessage':
+                    return renderZiyadMessage();
+                case 'seenIntro':
+                    return renderSeenIntro();
+                case 'seenPhoto':
+                    return renderSeenPhoto(screen);
+                case 'seenOutro':
+                    return renderSeenOutro();
+                case 'kissVideo':
+                    return renderKissVideo();
+                case 'kissImage1':
+                    return renderKissImage1();
+                case 'kissImage2':
+                    return renderKissImage2();
+                case 'kissConfirm':
+                    return renderKissConfirm();
+                case 'confession':
+                    return renderConfession(screen);
+                case 'confessionEnd':
+                    return renderConfessionEnd();
+                case 'percentages':
+                    return renderPercentages();
+                case 'ziyadQIntro':
+                    return renderZQIntro();
+                case 'deepIntro':
+                    return renderDeepIntro();
+                case 'textQ':
+                    return renderTextQ(screen);
+                case 'finalQuestion':
+                    return renderFinalQuestion();
+                case 'ending':
+                    return renderEnding();
+                case 'finale':
+                    return renderFinale();
+                default:
+                    return setCard(`<p class="msg-text">مرحلة قادمة... ❤️</p><div class="btn-row"><button class="btn" id="btnNext">التالي</button></div>`);
+            }
+        }
+
+        /* ================================================================
+           PAGE — INTRO
+           ================================================================ */
+        function renderIntro() {
+            setProgress('');
+            const card = setCard(`
+            <div class="glow-heart">❤️</div>
+            <h1 class="title">زياد ❤️ نادية</h1>
+            <p class="subtitle">مستعدة ندخل جوه الحكاية؟ 👀</p>
+            <div class="warn">تحذير:<br>الموقع ده فيه محن وكلام مبلحقش اقولو في شات 😂❤️</div>
+            <div class="btn-row">
+              <button class="btn" id="btnLove">❤️ بحبك</button>
+              <button class="btn secondary" id="btnNotLove">💔 مش بحبك</button>
+            </div>
+          `);
+            bindClick('#btnLove', () => introLoveChoice(true));
+            bindClick('#btnNotLove', () => introLoveChoice(false));
+        }
+
+        function introLoveChoice(loved) {
+            if (loved) {
+                reportButtonClick('بحبك', '✅ اختارت "بحبك"');
+                heartRain(24);
+                transitionTo(() => {
+                    const card = setCard(`
+                <div class="glow-heart">💗</div>
+                <p class="msg-text" style="text-align:center">كنت حاسس 😂❤️</p>
+                <p class="subtitle" style="margin-top:8px">يلا ندخل بقى...</p>
+                <div class="btn-row"><button class="btn" id="btnStart">ابدئي ❤️</button></div>
+              `);
+                    bindClick('#btnStart', () => goTo(0));
+                }, { sound: false });
+            } else {
+                reportButtonClick('مش بحبك', '💔 اختارت "مش بحبك"');
+                transitionTo(() => {
+                    screenShake();
+                    const card = setCard(`
+                <p class="msg-text" style="text-align:center">أيوه أيوه 😂<br>كنت حاسس ماشي </p>
+                <p class="subtitle" style="margin-top:8px">كملي يا نادية 👀</p>
+                <div class="btn-row"><button class="btn" id="btnNext">نكمل</button></div>
+              `);
+                    bindClick('#btnNext', () => goTo(0));
+                }, { sound: false });
+                setTimeout(screenShake, 60);
+            }
+        }
+
+        /* ================================================================
+           PAGE — ZIYAD MESSAGE
+           ================================================================ */
+        function renderZiyadMessage() {
+            const card = setCard(`
+            <div class="eyebrow">من زياد</div>
+            <h2 class="title" style="font-size:26px">رسالة صغيرة من زياد ❤️</h2>
+            <div class="msg-text" id="twMsg"></div>
+            <div class="btn-row" id="msgBtnRow" style="opacity:0; transition:opacity .5s ease;"><button class="btn" id="btnNext">نكمل ❤️</button></div>
+          `);
+            const el = document.getElementById('twMsg');
+            typeWriter(el, ZIYAD_MESSAGE, 22, () => {
+                document.getElementById('msgBtnRow').style.opacity = 1;
+            });
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — CONFESSIONS
+           ================================================================ */
+        function renderConfession(screen) {
+            setCard(`
+            ${screen.index===0 ? `<h2 class="title" style="font-size:24px">اعترافات زياد اللي مقلهالكِيش قبل كده 👀</h2><p class="subtitle">آه أيوه...<br>في حاجات كنت مخبيها 😂</p>` : ''}
+            <div class="q-number">اعتراف ${screen.index+1} من ${screen.total}</div>
+            <p class="msg-text" style="text-align:center">${screen.text}</p>
+            <div class="btn-row"><button class="btn" id="btnNext">${screen.index===screen.total-1 ? 'كفاية فضايح 😂' : 'التالي →'}</button></div>
+          `);
+            // إرسال الاعتراف فور ظهوره
+            reportEvent('اعتراف', `📜 الاعتراف ${screen.index+1}/${screen.total}:\n${screen.text}`);
+            bindClick('#btnNext', next);
+        }
+
+        function renderConfessionEnd() {
+            setCard(`
+            <div class="glow-heart">😂❤️</div>
+            <p class="msg-text" style="text-align:center">خلاص...<br>كفاية فضايح زياد لحد هنا 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نشوف بقى إنتِ حاسة بإيه 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — PERCENTAGES
+           ================================================================ */
+        const sliderValues = {};
+
+        function pctItemHTML(p, value) {
+            return `
+            <div class="pct-item">
+              <div class="pct-label">${p.label}</div>
+              <div class="pct-slider" id="track-${p.id}">
+                <div class="pct-fill" id="fill-${p.id}" style="width:${value}%"></div>
+                <div class="pct-thumb" id="thumb-${p.id}" style="left:${value}%"></div>
+              </div>
+              <div class="pct-value-row">
+                <button class="pct-btn" id="minus-${p.id}" type="button" aria-label="تقليل">−</button>
+                <div class="pct-value" id="val-${p.id}" tabindex="0">${value}%</div>
+                <button class="pct-btn" id="plus-${p.id}" type="button" aria-label="زيادة">+</button>
+              </div>
+              <div class="pct-msg" id="msg-${p.id}"></div>
+            </div>
+          `;
+        }
+
+        function renderPercentages() {
+            PERCENTAGES.forEach(p => { if (sliderValues[p.id] === undefined) sliderValues[p.id] = 50; });
+            setCard(`
+            <h2 class="title" style="font-size:24px">طيب يا نادية...<br>ندخل على الأرقام بقى 😂</h2>
+            <p class="subtitle">ممنوع الغش.<br>والـ100% مش هتعض 😂</p>
+            <div class="pct-list">
+              ${PERCENTAGES.map(p=> pctItemHTML(p, sliderValues[p.id])).join('')}
+            </div>
+            <div class="btn-row"><button class="btn" id="btnNext">خلاص كفاية فضايح 😂</button></div>
+          `);
+            PERCENTAGES.forEach(p => setupSlider(p));
+            bindClick('#btnNext', async () => {
+                // إرسال كل النسب في رسالة واحدة
+                let details = PERCENTAGES.map(p => `▪️ ${p.label} = ${sliderValues[p.id]}%`).join('\n');
+                reportEvent('النسب المئوية', details);
+                next();
+            });
+        }
+
+        function setupSlider(p) {
+            const track = document.getElementById('track-' + p.id);
+            const fill = document.getElementById('fill-' + p.id);
+            const thumb = document.getElementById('thumb-' + p.id);
+            const valEl = document.getElementById('val-' + p.id);
+            const msgEl = document.getElementById('msg-' + p.id);
+            const minus = document.getElementById('minus-' + p.id);
+            const plus = document.getElementById('plus-' + p.id);
+
+            function update(v, { fromDrag = false } = {}) {
+                v = Math.max(0, Math.min(100, Math.round(v)));
+                const changed = sliderValues[p.id] !== v;
+                sliderValues[p.id] = v;
+                fill.style.width = v + '%';
+                thumb.style.left = v + '%';
+                if (document.activeElement !== valEl) valEl.textContent = v + '%';
+                if (v === 100 && changed) { msgEl.textContent = '100%؟! 😂❤️ اهدى علينا شوية.';
+                    confettiBurst(22);
+                    sfx.heart(); } else if (v === 0 && changed) { msgEl.textContent = 'طب إحنا جايين نعمل إيه هنا؟ 😂'; } else if (
+                    changed) { msgEl.textContent = ''; }
+            }
+
+            function valueFromEvent(clientX) {
+                const rect = track.getBoundingClientRect();
+                const ratio = (clientX - rect.left) / rect.width;
+                return ratio * 100;
+            }
+
+            let dragging = false;
+            track.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                track.setPointerCapture(e.pointerId);
+                update(valueFromEvent(e.clientX), { fromDrag: true });
+            });
+            track.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                update(valueFromEvent(e.clientX), { fromDrag: true });
+            });
+            track.addEventListener('pointerup', () => dragging = false);
+            track.addEventListener('pointercancel', () => dragging = false);
+
+            minus.addEventListener('click', () => { sfx.click();
+                update(sliderValues[p.id] - 1); });
+            plus.addEventListener('click', () => { sfx.click();
+                update(sliderValues[p.id] + 1); });
+
+            valEl.addEventListener('click', () => {
+                valEl.setAttribute('contenteditable', 'true');
+                valEl.textContent = sliderValues[p.id];
+                const range = document.createRange();
+                range.selectNodeContents(valEl);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            });
+
+            function commitEdit() {
+                valEl.removeAttribute('contenteditable');
+                const n = parseInt(valEl.textContent.replace(/[^0-9]/g, ''), 10);
+                update(isNaN(n) ? sliderValues[p.id] : n);
+            }
+            valEl.addEventListener('blur', commitEdit);
+            valEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                    valEl.blur(); } });
+        }
+
+        /* ================================================================
+           PAGE — QUESTIONS
+           ================================================================ */
+        function renderZQIntro() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">نشوف بقى...<br>نادية عارفة زياد قد إيه 😂</h2>
+            <p class="subtitle">هيبقى في ${ZQ.length} سؤال بسيطة، جاوبي براحتك.</p>
+            <div class="btn-row"><button class="btn" id="btnNext">يلا نبدأ ❤️</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderDeepIntro() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">هنا بقى...<br>بلاش هزار 😂❤️</h2>
+            <p class="subtitle">جاوبي من قلبك.</p>
+            <div class="warn" style="margin-top:10px;">
+              ⚠️ تنويه:<br>
+              أنا مش هشوف الاجابات دلوقتي! <br>
+              فا تحكيلي عليها بعد ما تخلصي عشان نتناقش فيها 😂❤️
+            </div>
+            <div class="btn-row"><button class="btn" id="btnNext">أنا جاهزة ❤️</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderTextQ(screen) {
+            const existing = answers[screen.id]?.answer || '';
+            const pct = Math.round(((screen.index + 1) / screen.total) * 100);
+            setCard(`
+            <div class="q-number">سؤال ${screen.index+1} من ${screen.total}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <h3 class="title" style="font-size:22px; margin-bottom:18px;">${screen.text}</h3>
+            <textarea id="qInput" rows="4" placeholder="اكتبي إجابتك هنا...">${existing}</textarea>
+            <div class="footer-nav">
+              <button class="btn ghost" id="btnPrev">→ السابق</button>
+              <button class="btn" id="btnNext">التالي ←</button>
+            </div>
+          `);
+            const input = document.getElementById('qInput');
+            input.addEventListener('input', () => {
+                answers[screen.id] = { stage: screen.stage, questionId: screen.id, questionText: screen.text,
+                    answer: input.value, timestamp: new Date().toISOString() };
+                persistLocal();
+            });
+            bindClick('#btnPrev', prev);
+            bindClick('#btnNext', async () => {
+                const val = input.value.trim();
+                if (val === '') {
+                    // منع الانتقال إذا كان الحقل فارغاً
+                    input.style.borderColor = '#ff3468';
+                    input.style.boxShadow = '0 0 0 3px rgba(255,52,104,0.4)';
+                    setTimeout(() => {
+                        input.style.borderColor = '';
+                        input.style.boxShadow = '';
+                    }, 1500);
+                    return;
+                }
+                await saveAnswer(screen.stage, screen.id, screen.text, val);
+                next();
+            });
+        }
+
+        /* ================================================================
+           PAGE — FINAL QUESTION
+           ================================================================ */
+        function renderFinalQuestion() {
+            const existing = answers['final']?.answer || '';
+            setCard(`
+            <h2 class="title">وأخيرًا... ❤️</h2>
+            <p class="subtitle" style="margin-bottom:22px;">ليه اديقتي لما قولتلك في بنت معجب بيها مع انك مكناش بنتكلم غيرتي عليا </p>
+            <textarea id="finalInput" rows="5" placeholder="اكتبي أول إحساس جه في بالك... حتى لو كان غريب 😂">${existing}</textarea>
+            <div class="btn-row"><button class="btn" id="btnDone">خلصت ❤️</button></div>
+          `);
+            bindClick('#btnDone', async (e) => {
+                const btn = e.target.closest('button');
+                btn.disabled = true;
+                btn.textContent = 'لحظة...';
+                const val = document.getElementById('finalInput').value.trim();
+                await saveAnswer('final', 'final', 'إيه كان إحساسك أول ما سمعتي اسم زياد لأول مرة؟', val);
+                next();
+            });
+        }
+
+        /* ================================================================
+           PAGE — ENDING (القرار الأخير)
+           ================================================================ */
+        function renderEnding() {
+            setCard(`
+            <div class="glow-heart">🤔</div>
+            <h2 class="title" style="font-size:24px;">لو خيروكي...</h2>
+            <p class="subtitle" style="margin-bottom:22px;">تكملي مع زياد ولا تسبيه؟ 😂</p>
+            <div class="btn-row">
+              <button class="btn" id="btnLoveEnd">لا بحبه و مقدرش ❤️</button>
+              <button class="btn secondary" id="btnNormalEnd">عادي يعني 😂</button>
+            </div>
+          `);
+
+            const handleChoice = (choice) => {
+                reportButtonClick(choice, '🤔 القرار النهائي');
+                sfx.heart();
+                confettiBurst(30);
+                heartRain(20);
+                setTimeout(() => {
+                    next();
+                }, 1200);
+            };
+
+            bindClick('#btnLoveEnd', () => handleChoice('لا بحبه و مقدرش'));
+            bindClick('#btnNormalEnd', () => handleChoice('عادي يعني'));
+        }
+
+        /* ================================================================
+           PAGE — SEEN
+           ================================================================ */
+        function renderSeenIntro() {
+            setCard(`
+            <div class="glow-heart">👀❤️</div>
+            <h2 class="title" style="font-size:24px">طيب... زياد شايف نادية إزاي؟ 👀❤️</h2>
+            <p class="subtitle">تعالي أقولك أنا شايفك إزاي...</p>
+            <div class="btn-row"><button class="btn" id="btnNext">يلا 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        function renderSeenPhoto(screen) {
+            const item = SEEN_ITEMS[screen.index];
+            const sparkles = Array.from({ length: 7 }).map(() => {
+                const size = 2 + Math.random() * 3;
+                return `<div class="vp-sparkle" style="width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;"></div>`;
+            }).join('');
+            setCard(`
+            <div class="visual-panel" style="background:${item.gradient}">
+              ${sparkles}
+              <div class="visual-emoji">${item.emoji}</div>
+            </div>
+            <p class="seen-text">${item.text}</p>
+            <div class="btn-row"><button class="btn" id="btnNext">${screen.index===screen.total-1 ? 'وبعدين؟ 👀' : 'التالي →'}</button></div>
+          `);
+            // إرسال الجملة إلى تيليجرام
+            reportEvent('زياد شايفك إزاي', `🖼️ ${item.emoji} ${item.text}`);
+            bindClick('#btnNext', next);
+        }
+
+        function renderSeenOutro() {
+            setCard(`
+            <div class="glow-heart">❤️</div>
+            <p class="msg-text" style="text-align:center">دي نادية زي ما زياد شايفها ❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نكمل؟ 👀</button></div>
+          `);
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — KISS VIDEO
+           ================================================================ */
+        function renderKissVideo() {
+            heartRain(30);
+            let rainInterval = setInterval(() => {
+                if (document.querySelector('.kiss-tv-stage')) {
+                    for (let i = 0; i < 2; i++) { spawnHeart(); }
+                } else {
+                    clearInterval(rainInterval);
+                }
+            }, 900);
+
+            setCard(`
+            <div class="kiss-tv-stage">
+              <div class="tv-container">
+                <div class="tv-glow"></div>
+                <div class="tv-screen">
+                  <video id="kissVideo" playsinline preload="metadata" style="width:100%;height:100%;display:block;background:#0a0509;object-fit:cover;"></video>
+                  <div class="tv-play-overlay" id="tvPlayOverlay">
+                    <div class="tv-play-btn">▶</div>
+                  </div>
+                </div>
+                <div class="tv-stand"></div>
+                <div class="tv-stand-legs"><span></span><span></span></div>
+              </div>
+              <div class="tv-label">📼 <span>زياد</span> · قبلة خاصة</div>
+              <p class="subtitle" style="margin-top:12px;font-size:15px;">شوفي اللحظة دي 😂❤️</p>
+              <div class="btn-row"><button class="btn" id="btnNext">نكمل ❤️</button></div>
+            </div>
+          `);
+
+            const video = document.getElementById('kissVideo');
+            const overlay = document.getElementById('tvPlayOverlay');
+            const prevVolume = bgMusic.volume;
+
+            video.src = 'assets/video/kiss.mp4';
+            video.load();
+
+            video.addEventListener('error', () => {
+                const screen = document.querySelector('.tv-screen');
+                if (screen) {
+                    screen.innerHTML =
+                        `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8a6470;font-size:15px;flex-direction:column;gap:6px;background:radial-gradient(circle,#1a0d14,#0a0509);">
+                    <span style="font-size:32px;">📼</span>
+                    <span>ضع الفيديو في المسار:</span>
+                    <span style="font-size:12px;background:#1a0d14;padding:6px 12px;border-radius:8px;">assets/video/kiss.mp4</span>
+                  </div>`;
+                    overlay.style.display = 'none';
+                }
+            });
+
+            overlay.addEventListener('click', () => {
+                sfx.click();
+                bgMusic.volume = Math.min(bgMusic.volume, 0.07);
+                video.play().then(() => {
+                    overlay.classList.add('hidden');
+                }).catch(() => {
+                    const screen = document.querySelector('.tv-screen');
+                    if (screen) {
+                        screen.innerHTML =
+                            `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8a6470;font-size:15px;flex-direction:column;gap:6px;background:radial-gradient(circle,#1a0d14,#0a0509);">
+                      <span style="font-size:32px;">📼</span>
+                      <span>اضغط تشغيل للمشاهدة</span>
+                      <span style="font-size:12px;background:#1a0d14;padding:6px 12px;border-radius:8px;">assets/video/kiss.mp4</span>
+                    </div>`;
+                        overlay.style.display = 'none';
+                    }
+                });
+            });
+
+            video.addEventListener('pause', () => {
+                overlay.classList.remove('hidden');
+                bgMusic.volume = prevVolume;
+            });
+            video.addEventListener('ended', () => {
+                overlay.classList.remove('hidden');
+                bgMusic.volume = prevVolume;
+            });
+
+            const origNext = next;
+            const newNext = () => {
+                clearInterval(rainInterval);
+                bgMusic.volume = prevVolume;
+                origNext();
+            };
+            const btn = document.getElementById('btnNext');
+            if (btn) {
+                btn.removeEventListener('click', next);
+                btn.addEventListener('click', newNext);
+            }
+        }
+
+        /* ================================================================
+           PAGE — KISS IMAGE 1
+           ================================================================ */
+        function renderKissImage1() {
+            heartRain(15);
+            setCard(`
+            <div class="glow-heart">💋</div>
+            <h2 class="title" style="font-size:24px;">لحظة حلوة 😂❤️</h2>
+            <div class="kiss-single-image">
+              <img src="assets/images/kiss1.jpg" alt="تيجي نعمل زي دي" 
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-fallback" style="display:none;">
+                ضع الصورة في:<br><strong>assets/images/kiss1.jpg</strong>
+              </div>
+              <div class="img-label">تيجي نعمل زي دي 😂</div>
+            </div>
+            <p class="subtitle" style="font-size:15px;">أحلى لحظة نعملها سوا 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نكمل →</button></div>
+          `);
+            reportEvent('صورة قبلة', '🖼️ تيجي نعمل زي دي');
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — KISS IMAGE 2
+           ================================================================ */
+        function renderKissImage2() {
+            heartRain(15);
+            setCard(`
+            <div class="glow-heart">😳</div>
+            <h2 class="title" style="font-size:24px;">أو دي أحلى 😂❤️</h2>
+            <div class="kiss-single-image">
+              <img src="assets/images/kiss2.jpg" alt="او دي اختاري" 
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-fallback" style="display:none;">
+                ضع الصورة في:<br><strong>assets/images/kiss2.jpg</strong>
+              </div>
+              <div class="img-label">او دي اختاري 😳</div>
+            </div>
+            <p class="subtitle" style="font-size:15px;">اختاري اللي تحبيها 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnNext">نكمل →</button></div>
+          `);
+            reportEvent('صورة قبلة', '🖼️ او دي اختاري');
+            bindClick('#btnNext', next);
+        }
+
+        /* ================================================================
+           PAGE — KISS CONFIRM
+           ================================================================ */
+        function renderKissConfirm() {
+            renderKissMainButtons();
+        }
+
+        function renderKissMainButtons() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <div class="kiss-btn-grid" id="kissBtns">
+              ${KISS_MAIN_BUTTONS.map(b=>`<button class="kiss-btn" data-id="${b.id}">${b.emoji} ${b.label}</button>`).join('')}
+            </div>
+            <div class="kiss-reply" id="kissReply"></div>
+          `);
+            const grid = document.getElementById('kissBtns');
+            KISS_MAIN_BUTTONS.forEach((b, i) => {
+                const el = grid.querySelector(`[data-id="${b.id}"]`);
+                el.addEventListener('click', () => {
+                    sfx.kiss(i);
+                    el.classList.add('bounce');
+                    kissBurst(10);
+                    reportButtonClick(b.label, `💋 تم اختيار: ${b.label}`);
+                    if (b.id === 'shy') {
+                        renderKissShy();
+                    } else {
+                        document.getElementById('kissReply').textContent = b.reply;
+                        confettiBurst(18);
+                        setTimeout(next, 1200);
+                    }
+                });
+            });
+        }
+
+        function renderKissShy() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <p class="msg-text" style="text-align:center">تتكسفي من إيه يا بت؟<br>ده أنا زيزو 😂❤️</p>
+            <div class="btn-row"><button class="btn" id="btnOk">طب خلاص 😭</button></div>
+          `);
+            bindClick('#btnOk', () => renderKissSecondButtons());
+        }
+
+        function renderKissSecondButtons() {
+            setCard(`
+            <h2 class="title" style="font-size:24px">موافقة دي لزياد بوسة؟ 😗❤️</h2>
+            <div class="kiss-btn-grid" id="kissBtns2">
+              ${KISS_SECOND_BUTTONS.map(b=>`<button class="kiss-btn" data-id="${b.id}">${b.emoji} ${b.label}</button>`).join('')}
+            </div>
+            <div class="kiss-reply" id="kissReply2"></div>
+          `);
+            const grid = document.getElementById('kissBtns2');
+            KISS_SECOND_BUTTONS.forEach((b, i) => {
+                const el = grid.querySelector(`[data-id="${b.id}"]`);
+                el.addEventListener('click', () => {
+                    sfx.kiss(i);
+                    el.classList.add('bounce');
+                    kissBurst(10);
+                    reportButtonClick(b.label, `💋 تم اختيار: ${b.label}`);
+                    document.getElementById('kissReply2').textContent = b.reply;
+                    confettiBurst(18);
+                    setTimeout(next, 1200);
+                });
+            });
+        }
+
+        /* ================================================================
+           PAGE — FINALE
+           ================================================================ */
+        function renderFinale() {
+            setCard(`
+            <div class="glow-heart">❤️</div>
+            <p class="msg-text" style="text-align:center">خلصت الحكاية يا نادية ❤️</p>
+            <p class="msg-text" style="text-align:center">بس متفرحيش...<br>زياد لسه هيستفزك عادي جدًا 😂</p>
+            <div class="btn-row"><button class="btn" id="btnRestart">أعيد الحكاية 🔄</button></div>
+          `);
+            reportEvent('نهاية', '🎉 انتهت الرحلة');
+            bindClick('#btnRestart', () => {
+                screenIndex = 0;
+                renderIntro();
+                musicMood('normal');
+            });
+        }
+
+        /* ================================================================
+           BOOT
+           ================================================================ */
+        (function boot() {
+            renderIntro();
+        })();
+    </script>
+
+</body>
+</html>
